@@ -15,6 +15,7 @@ function show(){
  el('controls').replaceChildren();
  for(const [key,label,opts] of m.controls){const l=make('label',label),sel=make('select');l.htmlFor=sel.id='c-'+key;sel.name=key;for(const [v,d] of opts){const o=make('option',d);o.value=v;sel.append(o)}sel.onchange=render;el('controls').append(l,sel)}
  render();
+ if(typeof showGuide==='function' && globalThis.SFTGuides && document.getElementById('pt-body'))showGuide(m);
 }
 function render(){
  const state=Object.fromEntries([...el('controls').querySelectorAll('select')].map(n=>[n.name,n.value]));
@@ -31,4 +32,4 @@ function render(){
  el('steps').replaceChildren(...d.steps.map(s=>make('li',s)));el('takeaway').textContent=d.takeaway;
 }
 el('reset').onclick=()=>{for(const sel of el('controls').querySelectorAll('select'))sel.selectedIndex=0;if(active)render()};
-window.addEventListener('hashchange',show);show();
+window.addEventListener('hashchange',show);

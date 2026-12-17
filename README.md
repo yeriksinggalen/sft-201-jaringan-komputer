@@ -23,3 +23,7 @@ Pilih pertemuan, ubah satu pilihan, lalu bandingkan indikator dan diagram. Pilih
 Ini model pembelajaran sintetis, bukan peniruan jaringan operasional atau pengganti Cisco Packet Tracer. Simulator tidak mengirim paket maupun mengambil data jaringan nyata. Sumber resmi tercantum per modul. Berkas praktikum Packet Tracer dikelola terpisah; repo ini tidak memuat kredensial, data mahasiswa, atau soal ujian.
 
 Kode pengembangan ada di `src/` dan pemeriksaan browser di `tests/`. Chromium memeriksa tujuh modul pada viewport 390 dan 1440 piksel, termasuk 146 kombinasi parameter, navigasi, perubahan indikator, dan pengaturan ulang. Untuk membangun ulang, jalankan `python3 src/build.py`, lalu salin hasil `SFT201-Simulasi-P09-P15.html` ke `index.html`.
+
+## Panduan Packet Tracer
+
+Di setiap modul, buka **Panduan Cisco Packet Tracer** untuk langkah konfigurasi, uji hasil, dan bukti yang perlu disimpan. Panduan P09–P11 dilengkapi cuplikan Packet Tracer dari arsip kelas. P12–P15 masih menggunakan skema rancangan yang diberi label; skema bukan screenshot aplikasi. Tangkapan layar P09–P11 sudah tertanam dalam `index.html`, sehingga ikut tersedia tanpa internet. Panduan tidak menyertakan file praktikum atau ujian.
