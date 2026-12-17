@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Lab Jaringan | SFT 201</title>
+<style>
+:root{--ink:#192337;--muted:#525c6c;--line:#ddd8d2;--bg:#faf7f2;--panel:#fff;--orange:#b6411d;--accent:#ffb989;--night:#20263a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1180px;margin:auto;padding-inline:clamp(16px,4vw,50px)}header{display:flex;align-items:center;justify-content:space-between;padding-block:20px;gap:12px}header strong{font-size:1.1rem}header span,.eyebrow{font-size:.76rem;letter-spacing:.13em;font-weight:720;text-transform:uppercase}.hero{background:var(--night);color:white;border-radius:22px;padding:clamp(20px,5vw,55px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}.hero svg{width:min(29vw,260px);height:auto}.hero p{max-width:55ch;color:#ecebf0;margin-bottom:0}.eyebrow{color:var(--orange)}.hero .eyebrow{color:var(--accent)}h1{font-size:clamp(2.2rem,5vw,4.4rem);letter-spacing:-.06em;line-height:1.02;margin:.15em 0}h2{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.1;margin:.1em 0}h3{margin:.1em 0 .6em;font-size:1.15rem}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav a,button{font:inherit;border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:.56em .9em;text-decoration:none;cursor:pointer;min-height:43px}nav a[aria-current]{background:var(--orange);color:white;border-color:var(--orange)}a{color:var(--orange);text-underline-offset:.16em}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #006488;outline-offset:3px}.overview{margin-bottom:15px}.overview p{margin:.4rem 0;color:var(--muted);max-width:85ch}.grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.65fr);gap:14px}.card{padding:clamp(15px,2.4vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:16px}.controls label{display:block;font-weight:650;margin:.65rem 0 .2rem}.controls select{font:inherit;display:block;width:100%;min-width:0;min-height:45px;padding:6px;color:var(--ink);background:#fff;border:1px solid #96939a;border-radius:6px}.controls button{margin-top:16px}.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:8px;margin-bottom:12px}.node{background:#fff1e7;border-radius:9px;padding:9px;font-size:.9rem;overflow-wrap:anywhere}.num{display:inline-grid;place-items:center;background:var(--night);color:white;border-radius:50%;width:1.6em;height:1.6em;margin-right:.35em}.net{background:#f6f4ef;border-radius:11px;width:100%;height:auto}.net text{font:700 17px system-ui;fill:white}.net .off{stroke:#7c4650;stroke-dasharray:7 6}.net .on{stroke:#ac4e26}.legend{margin:.2rem 0 .9rem;color:var(--muted);font-size:.84rem}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:7px;margin:0}.stats div{padding:9px 10px;border-top:2px solid #ec9263;background:#fbf8f2}.stats dt{font-size:.79rem;color:var(--muted)}.stats dd{margin:0;font-weight:680;overflow-wrap:anywhere}.bars{display:grid;gap:8px;margin-top:14px}.barline{display:grid;grid-template-columns:minmax(0,2fr) minmax(70px,1fr) auto;align-items:center;gap:8px;font-size:.85rem}.barline meter{width:100%;height:18px;accent-color:var(--orange)}.steps{margin-top:14px}.steps ol{margin:.2rem 0;padding-left:1.35em}.steps li{padding:.15em 0}.takeaway{background:#fff0e3;border-left:4px solid var(--orange);padding:10px 14px;margin-bottom:0}footer{padding-block:18px 30px;font-size:.86rem;color:var(--muted)}@media(max-width:680px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero svg{display:none}header span{display:none}}@media(prefers-reduced-motion:no-preference){nav a:hover,button:hover{box-shadow:0 2px 0 #d68e6d}}
+</style></head><body>
+<header><strong>SFT 201 <span aria-hidden="true">/</span> Jaringan Komputer</strong><span>Laboratorium pembelajaran</span></header>
+<main><section class="hero"><div><div class="eyebrow">Pertemuan 09–15</div><h1>Lab Jaringan</h1><p>Ubah satu pengaturan, lihat dampaknya pada topologi, lalu gunakan hasilnya untuk menjelaskan keputusan jaringan.</p></div>
+<svg viewBox="0 0 260 165" role="img" aria-label="Ilustrasi jaringan dengan satu perangkat pusat dan enam cabang"><path d="M130 84 40 35M130 84 32 112M130 84 116 19M130 84 224 33M130 84 226 124M130 84 131 147" fill="none" stroke="#ffb989" stroke-width="3"/><g fill="#374057" stroke="#ffb989" stroke-width="3"><circle cx="40" cy="35" r="15"/><circle cx="32" cy="112" r="15"/><circle cx="116" cy="19" r="13"/><circle cx="224" cy="33" r="15"/><circle cx="226" cy="124" r="15"/><circle cx="131" cy="147" r="13"/></g><rect x="107" y="63" width="46" height="41" rx="11" fill="#ffb989"/><path d="M117 87h26m-21-10h16" stroke="#20263a" stroke-width="3" stroke-linecap="round"/></svg></section>
+<nav id="modules" aria-label="Pilih pertemuan"></nav>
+<section class="overview" aria-labelledby="lesson"><div class="eyebrow" id="edition"></div><h2 id="lesson">Memuat modul…</h2><p id="intro"></p><a id="source" target="_blank" rel="noopener noreferrer"></a></section>
+<div class="grid"><section class="card controls" aria-label="Pengaturan skenario"><h3>Ubah skenario</h3><div id="controls"></div><button type="button" id="reset">Atur ulang</button></section>
+<section class="card" aria-label="Topologi dan indikator hasil"><h3>Topologi dan hasil</h3><svg class="net" id="net" role="img" aria-label="Diagram jalur jaringan"></svg><p class="legend">Garis utuh: kondisi terpenuhi · Garis putus: kondisi belum terpenuhi. Posisi simpul hanya ilustrasi.</p><div id="nodes" class="nodes"></div><dl class="stats" id="metrics" aria-live="polite"></dl><div class="bars" id="bars"></div></section></div>
+<section class="card steps" aria-label="Interpretasi bukti"><h3>Baca hasilnya</h3><ol id="steps"></ol><p class="takeaway" id="takeaway"></p></section></main>
+<footer>Angka dan konfigurasi merupakan data latihan sintetis. Simulator tidak mengirim lalu lintas ke jaringan nyata. Diagram dibuat untuk SFT 201.</footer>
+<noscript>Aktifkan JavaScript untuk menggunakan simulasi interaktif.</noscript>
+<script>
+globalThis.SFTModules=[];
+// SFT 201 P09–P11. Parameter, alamat, dan hasil merupakan model kelas sintetis.
+globalThis.SFTModules.push({
+  id:9,title:'Perencanaan Kapasitas dan Topologi LAN',
+  intro:'Rancang jaringan untuk dua ruang praktik. Tambahkan cadangan port dan alamat, lalu amati apakah topologi dan subnet masih mencukupi. Semua jumlah dan alamat dalam skenario ini sintetis.',
+  source:['Cisco: Campus LAN and Wireless LAN Solution Design Guide','https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html'],
+  controls:[
+    ['size','Perangkat per ruang',[['12','12 perangkat'],['22','22 perangkat'],['30','30 perangkat']]],
+    ['capacity','Port switch per ruang',[['24','24 port'],['48','48 port']]],
+    ['reserve','Cadangan pertumbuhan',[['20','20%'],['0','0%'],['35','35%']]],
+    ['prefix','Subnet per ruang',[['27','/27'],['28','/28'],['26','/26']]]
+  ],
+  run(s={}){
+    const size=Number(s.size||12), cap=Number(s.capacity||24), reserve=Number(s.reserve||20), prefix=Number(s.prefix||27);
+    const forecast=Math.ceil(size*(1+reserve/100)), ports=cap-1, addresses=2**(32-prefix)-3;
+    const portOK=forecast<=ports, subnetOK=forecast<=addresses, max=Math.min(ports,addresses);
+    return {
+      nodes:['Klien Ruang A','Switch A','Distributor / Gateway','Switch B','Klien Ruang B'],
+      links:[[0,1,portOK&&subnetOK],[1,2,true],[2,3,true],[3,4,portOK&&subnetOK]],
+      metrics:[['Perangkat proyeksi',forecast+' per ruang'],['Port klien',ports+' per ruang'],['Alamat klien',addresses+' per ruang'],['Kapasitas efektif',max+' klien per ruang'],['Kelayakan',portOK&&subnetOK?'Keduanya mencukupi':'Kurang '+(!portOK&&!subnetOK?'port dan alamat':!portOK?'port':'alamat')]],
+      bars:[['Pemakaian port',Math.min(100,Math.round(100*forecast/ports))],['Pemakaian alamat',Math.min(100,Math.round(100*forecast/addresses))]],
+      steps:['Hitung proyeksi per ruang: '+size+' perangkat × '+(100+reserve)+'% dibulatkan ke atas menjadi '+forecast+'.','Sediakan subnet terpisah dengan prefiks /'+prefix+' untuk tiap ruang. Dalam model IPv4 ini satu alamat host dicadangkan bagi gateway.','Switch A dan B masing-masing memakai satu port untuk uplink ke distributor. Diagram menunjukkan kecukupan rencana, bukan status kabel sebenarnya.'],
+      takeaway:portOK&&subnetOK?'Uji opsi cadangan yang lebih besar. Rencana menampung kebutuhan hanya jika kapasitas fisik dan alamat sama-sama cukup.':'Perbaiki batas terkecil terlebih dahulu. Menambah port tidak menyelesaikan kekurangan alamat, dan sebaliknya.'
+    };
+  }
+});
+
+globalThis.SFTModules.push({
+  id:10,title:'Layanan DHCP dan DNS',
+  intro:'Amati bagaimana klien memperoleh konfigurasi jaringan dan menemukan nama layanan. Simulasi ini tidak mengirim paket atau melakukan kueri DNS; nama dan angka hanya untuk latihan.',
+  source:['IETF RFC 2132: DHCP Options and BOOTP Vendor Extensions','https://datatracker.ietf.org/doc/html/rfc2132'],
+  controls:[
+    ['pool','Alamat DHCP yang tersisa',[['12','12 alamat'],['4','4 alamat'],['0','Tidak ada alamat']]],
+    ['clients','Klien yang baru bergabung',[['8','8 klien'],['4','4 klien'],['16','16 klien']]],
+    ['resolver','Resolver DNS yang diberikan DHCP',[['ok','Resolver dapat dijangkau'],['off','Resolver tidak dapat dijangkau']]],
+    ['record','Rekaman nama layanan',[['present','Tersedia'],['absent','Tidak tersedia']]]
+  ],
+  run(s={}){
+    const pool=Number(s.pool??12), clients=Number(s.clients||8), leases=Math.min(pool,clients);
+    const resolver=s.resolver!=='off', record=s.record!=='absent', resolved=resolver&&record?leases:0;
+    const reason=leases===0?'Belum ada klien dengan lease':!resolver?'Resolver tidak terjangkau':!record?'Rekaman nama tidak tersedia':'Nama dapat ditemukan';
+    return {
+      nodes:['Klien baru','Switch akses','Server DHCP','Resolver DNS','Layanan lab.test'],
+      links:[[0,1,true],[1,2,leases>0],[1,3,leases>0&&resolver],[3,4,resolved>0]],
+      metrics:[['Lease diterima',leases+' dari '+clients],['Klien menunggu alamat',String(clients-leases)],['Resolusi nama berhasil',resolved+' dari '+clients],['Status DNS',reason]],
+      bars:[['Klien dengan lease',Math.round(100*leases/clients)],['Klien bisa menemukan nama',Math.round(100*resolved/clients)]],
+      steps:['Klien baru meminta konfigurasi DHCP. Simulasi membagikan maksimum satu lease per klien sampai '+pool+' alamat tersedia habis.','Pada DHCPv4, opsi 6 menyampaikan alamat resolver DNS; opsi tersebut bukan rekaman nama untuk layanan yang diminta.','Klien dengan lease dapat mencoba menemukan nama lab.test. Resolver harus dapat dijangkau dan rekaman harus tersedia. Nama dan hasil hanya dihitung dalam model.'],
+      takeaway:resolved===clients?'Berhasil memperoleh alamat tidak sama dengan berhasil menemukan nama. Ubah kondisi resolver atau rekaman untuk membandingkannya.':'Pisahkan diagnosis perolehan alamat, keterjangkauan resolver, dan ketersediaan rekaman agar tidak salah memperbaiki layanan.'
+    };
+  }
+});
+
+globalThis.SFTModules.push({
+  id:11,title:'Integrasi dan Verifikasi LAN',
+  intro:'Verifikasi jaringan dua VLAN dari sisi pengguna: port yang tepat, jalur ke gateway, dan akses ke layanan internal. Ini model kebijakan sederhana yang seluruh konfigurasi dan hasilnya sintetis.',
+  source:['Cisco: Configure Inter-VLAN Routing with Catalyst Switches','https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html'],
+  controls:[
+    ['segment','VLAN pada port klien',[['20','VLAN 20 (Ruang Praktik)'],['30','VLAN 30 (Ruang Tamu)']]],
+    ['uplink','Jalur VLAN menuju gateway',[['both','VLAN 20 dan 30 tersedia'],['only20','Hanya VLAN 20 tersedia'],['none','Kedua jalur belum tersedia']]],
+    ['service','Layanan internal yang diuji',[['guide','Panduan kelas (VLAN 20 dan 30)'],['archive','Arsip latihan (hanya VLAN 20)']]],
+    ['health','Status aplikasi',[['ready','Aktif'],['maintenance','Dalam pemeliharaan']]]
+  ],
+  run(s={}){
+    const vlan=s.segment||'20', uplink=s.uplink||'both', service=s.service||'guide', healthy=s.health!=='maintenance';
+    const gateway=uplink==='both'||(uplink==='only20'&&vlan==='20'), allowed=service==='guide'||vlan==='20';
+    const serviceRoute=gateway&&allowed, served=serviceRoute&&healthy;
+    return {
+      nodes:['Klien VLAN '+vlan,'Switch akses','Gateway antar-VLAN','Kebijakan layanan',service==='guide'?'Panduan kelas':'Arsip latihan'],
+      links:[[0,1,true],[1,2,gateway],[2,3,gateway],[3,4,served]],
+      metrics:[['VLAN klien',vlan],['Gateway',gateway?'Terjangkau':'Tidak terjangkau'],['Kebijakan akses',allowed?'Diizinkan untuk VLAN ini':'Dibatasi untuk VLAN ini'],['Status uji layanan',served?'Layanan berfungsi':!gateway?'Jalur belum tersedia':!allowed?'Akses memang dibatasi':'Aplikasi dalam pemeliharaan']],
+      bars:[['Port klien',100],['Jalur menuju gateway',gateway?100:0],['Jalur yang diizinkan',serviceRoute?100:0],['Uji layanan internal',served?100:0]],
+      steps:['Cocokkan VLAN port klien dengan ruang yang dimaksud; perangkat pada VLAN lain memiliki cakupan akses berbeda.','Verifikasi jalur VLAN ke gateway sebelum menilai layanan antar-subnet.','Jika gateway terjangkau, bandingkan kebijakan dengan layanan yang diuji; penolakan yang sesuai aturan bukan gangguan.','Periksa status aplikasi setelah jalur dan kewenangan diketahui. Diagram merekam checklist, bukan hasil pengukuran jaringan sungguhan.'],
+      takeaway:served?'Simpan hasil verifikasi per lapisan. Uji VLAN tamu dengan kedua layanan untuk memastikan kebijakan berjalan sesuai rencana.':'Mulai dari kondisi pertama yang tidak terpenuhi. Jangan menyamaratakan gangguan jalur, pembatasan sesuai kebijakan, dan status aplikasi.'
+    };
+  }
+});
+
+globalThis.SFTModules.push({id:12,title:'VLAN: akses dan trunk',intro:'Rujukan resmi Cisco menjelaskan port akses dan trunk. Dalam model kelas sintetis, dua PC di switch berbeda mengirim satu frame uji. Tidak ada koneksi ke perangkat nyata.',source:['Cisco: Assign an Interface VLAN as an Access or Trunk Port on a Cisco Business Switch','https://www.cisco.com/c/en/us/support/docs/smb/switches/Cisco-Business-Switching/kmgmt-2253-assign-an-interface-vlan-as-an-access-or-trunk-port-on-a-swi.html'],controls:[['peer','Port PC tujuan',[['10','VLAN 10'],['20','VLAN 20']]],['trunk','Daftar VLAN yang diizinkan pada trunk',[['both','VLAN 10 dan VLAN 20'],['only20','VLAN 20 saja']]]],run(s){const peer=s.peer==='20'?20:10,pass=s.trunk!=='only20',same=peer===10,ok=pass&&same;return {nodes:['PC A · VLAN 10','Switch A','Switch B','PC B · VLAN '+peer],links:[[0,1,true],[1,2,pass],[2,3,ok]],metrics:[['Keanggotaan VLAN',same?'Sama':'Berbeda'],['Frame uji',ok?'Tiba':'Tidak tiba']],bars:[['Pemeriksaan yang lulus',50*(Number(pass)+Number(same))]],steps:['PC A mengirim satu frame tanpa tag; port akses memasukkannya ke VLAN 10.',pass?'Trunk meneruskan frame VLAN 10.':'Trunk tidak mengizinkan VLAN 10; frame berhenti di Switch A.',same?'Port PC B berada di VLAN 10.':'Port PC B berada di VLAN 20 dan tidak menerima frame dari VLAN 10.'],takeaway:ok?'Untuk jalur ini, VLAN harus sama pada kedua port akses dan diizinkan pada trunk.':'Bedakan kecocokan VLAN pada port akses dari daftar yang diizinkan pada trunk. Antar-VLAN memerlukan perangkat layer 3; tidak dimodelkan di sini.'};}});
+globalThis.SFTModules.push({id:13,title:'Routing statis: jalur pergi dan pulang',intro:'Dokumentasi Cisco menjelaskan tujuan dan next hop pada rute statis. Dalam model kelas sintetis ini, dua router sudah bertetangga. Uji menunjukkan satu permintaan dan satu balasan.',source:['Cisco: Configure a Next Hop IP Address for Static Routes','https://www.cisco.com/c/en/us/support/docs/dial-access/floating-static-route/118263-technote-nexthop-00.html'],controls:[['go','Rute R1 ke LAN B',[['yes','Next hop R2 tersedia'],['no','Rute belum ada']]],['back','Rute R2 ke LAN A',[['yes','Next hop R1 tersedia'],['no','Rute belum ada']]]],run(s){const go=s.go!=='no',back=s.back!=='no',ok=go&&back;return {nodes:['PC A','R1','R2','Layanan B'],links:[[0,1,true],[1,2,go],[2,3,go]],metrics:[['Permintaan',go?'Mencapai LAN B':'Berhenti di R1'],['Balasan',ok?'Tiba kembali':go?'Berhenti di R2':'Tidak dibuat']],bars:[['Arah rute yang siap',50*(Number(go)+Number(back))]],steps:['R1 mengecek jaringan tujuan LAN B; koneksi antar-router sudah tersedia.',go?'R1 meneruskan permintaan ke next hop R2.':'R1 tidak memiliki rute ke LAN B dan tidak mempunyai rute default dalam model ini.',ok?'R2 meneruskan balasan melalui R1 kembali ke PC A.':go?'Layanan B membalas, tetapi R2 tidak punya rute kembali ke LAN A.':'Karena permintaan tidak tiba, tidak ada balasan untuk diperiksa.'],takeaway:'Jalur diagram menunjukkan permintaan pergi. Keberhasilan komunikasi dua arah bergantung juga pada rute kembali, yang ditampilkan pada hasil balasan.'};}});
+globalThis.SFTModules.push({id:14,title:'Troubleshooting konektivitas: cari titik berhenti',intro:'Panduan Cisco memberi konteks pemeriksaan konfigurasi dan konektivitas. Semua kondisi, hasil pemeriksaan, dan perangkat sintetis; modul tidak menjalankan perintah atau mengirim probe jaringan.',source:['Cisco: Troubleshooting TCP/IP','https://www.cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1907.html'],controls:[['fault','Kondisi awal model',[['gateway','Gateway klien salah'],['link','Tautan klien putus'],['name','Pemetaan nama layanan keliru'],['none','Semua normal']]],['fix','Tindakan perbaikan model',[['none','Belum diperbaiki'],['link','Pulihkan tautan'],['gateway','Koreksi gateway'],['name','Koreksi pemetaan nama']]]],run(s){const fail=(s.fault===s.fix?'none':s.fault)||'none',link=fail!=='link',gw=link&&fail!=='gateway',name=gw&&fail!=='name',reason=!link?'Tautan klien putus':!gw?'Gateway klien keliru':!name?'Pemetaan nama layanan keliru':'Tidak ada hambatan';return {nodes:['Klien','Switch','Gateway','Layanan'],links:[[0,1,link],[1,2,gw],[2,3,gw]],metrics:[['Akses menggunakan alamat',gw?'Berhasil':'Terhenti'],['Akses menggunakan nama',name?'Berhasil':'Terhenti'],['Temuan',reason]],bars:[['Pemeriksaan yang lulus',Math.round(100*(Number(link)+Number(gw)+Number(name))/3)]],steps:[link?'Tautan klien aktif.':'Tautan klien putus; tahapan berikutnya belum bisa diperiksa.',!link?'Pemeriksaan gateway belum dapat disimpulkan.':gw?'Gateway benar; layanan dapat dicapai menurut alamat.':'Gateway keliru; layanan di jaringan lain belum dapat dicapai.',!gw?'Uji nama belum mengisolasi masalah selama jalur alamat gagal.':name?'Pemetaan nama cocok dengan layanan yang dituju.':'Alamat layanan dapat dicapai, tetapi pemetaan nama tidak cocok.'],takeaway:'Ubah satu hal, lalu bandingkan hasil sebelum dan sesudah. Jika akses dengan alamat berhasil tetapi dengan nama gagal, masalahnya belum tentu pada routing.'};}});
+globalThis.SFTModules.push({id:15,title:'Keamanan jaringan: segmentasi dan hak minimum',intro:'Infografik CISA memberi konteks resmi tentang segmentasi. Matriks akses pada model kelas ini sintetis; modul hanya menghitung keputusan kebijakan defensif.',source:['CISA: Layering Network Security Through Segmentation','https://www.cisa.gov/sites/default/files/publications/layering-network-security-segmentation_infographic_508_0.pdf'],controls:[['policy','Kebijakan akses baca',[['minimal','Tolak bawaan, izinkan kebutuhan'],['broad','Izin berlaku untuk semua pasangan']]],['role','Peran yang diamati',[['student','Mahasiswa'],['staff','Staf']]],['target','Layanan tujuan',[['library','Perpustakaan'],['academic','Administrasi akademik']]]],run(s){const broad=s.policy==='broad',staff=s.role==='staff',academic=s.target==='academic',needed=staff||!academic,allowed=broad||needed,over=broad&&!needed;return {nodes:[staff?'Staf':'Mahasiswa','Batas antarzona',academic?'Administrasi akademik':'Perpustakaan'],links:[[0,1,true],[1,2,allowed]],metrics:[['Akses baca',allowed?'Diizinkan':'Ditolak'],['Kebutuhan pekerjaan',needed?'Ya':'Tidak'],['Hasil tinjauan',over?'Akses berlebih':'Sesuai kebutuhan']],bars:[['Akses berlebih dari 4 pasangan',broad?25:0]],steps:['Klasifikasikan peran pemohon dan layanan tujuan.',needed?'Matriks kebutuhan menyatakan akses baca ini perlu.':'Matriks kebutuhan tidak mengizinkan mahasiswa membaca layanan administrasi.',allowed?over?'Kebijakan luas mengizinkan akses di luar kebutuhan; tandai untuk ditinjau.':'Kebijakan mengizinkan akses baca yang diperlukan.':'Kebijakan hak minimum menolak akses yang tidak diperlukan.'],takeaway:'Segmentasi memungkinkan batas diberlakukan; hak minimum menentukan akses mana yang layak melintasi batas. Grafik menghitung pasangan izin berlebih, bukan skor risiko.'};}});
+
+'use strict';
+const M=globalThis.SFTModules || [];
+const el=id=>document.getElementById(id);
+const make=(tag, str)=>{const n=document.createElement(tag);if(str!==undefined)n.textContent=str;return n};
+const svg=(tag,attr)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attr))n.setAttribute(k,v);return n};
+const nav=el('modules'), net=el('net');let active;
+for(const m of M){const a=make('a','P'+String(m.id).padStart(2,'0'));a.href='#p'+String(m.id).padStart(2,'0');a.setAttribute('aria-label','Pertemuan '+m.id+': '+m.title);nav.append(a)}
+function show(){
+ const m=M.find(m=>Number(location.hash.slice(2))===m.id)||M[0];
+ if(!m){el('lesson').textContent='Modul belum tersedia';return}
+ if(active===m)return;active=m;
+ for(const n of nav.children){if(n.textContent==='P'+String(m.id).padStart(2,'0')) n.setAttribute('aria-current','true');else n.removeAttribute('aria-current')}
+ el('edition').textContent='Pertemuan '+String(m.id).padStart(2,'0');el('lesson').textContent=m.title;el('intro').textContent=m.intro;
+ el('source').textContent='Rujukan resmi: '+m.source[0];el('source').href=m.source[1];
+ el('controls').replaceChildren();
+ for(const [key,label,opts] of m.controls){const l=make('label',label),sel=make('select');l.htmlFor=sel.id='c-'+key;sel.name=key;for(const [v,d] of opts){const o=make('option',d);o.value=v;sel.append(o)}sel.onchange=render;el('controls').append(l,sel)}
+ render();
+}
+function render(){
+ const state=Object.fromEntries([...el('controls').querySelectorAll('select')].map(n=>[n.name,n.value]));
+ const d=active.run(state);const n=d.nodes.length;const w=500,h=151, y=h/2;
+ const pairs=active.id===10 ? [[50,y],[150,y],[285,35],[285,113],[450,113]] : Array.from({length:n},(_,i)=>[45+i*(w-90)/Math.max(1,n-1),y]);
+ net.replaceChildren();net.setAttribute('viewBox','0 0 '+w+' '+h);
+ const live=[];
+ for(const [a,b,ok] of d.links){if(!pairs[a]||!pairs[b])continue;const [x1,y1]=pairs[a], [x2,y2]=pairs[b];net.append(svg('line',{x1,y1,x2,y2,class:ok?'on':'off','stroke-width':4}));live.push((a+1)+'–'+(b+1)+' '+(ok?'terpenuhi':'belum'))}
+ net.setAttribute('aria-label','Diagram: '+live.join(', '));
+ el('nodes').replaceChildren();
+ for(const [i,label] of d.nodes.entries()){const [cx,cy]=pairs[i];net.append(svg('circle',{cx,cy,r:22,fill:'#20263a'}));const t=svg('text',{x:cx,y:cy+6,'text-anchor':'middle'});t.textContent=String(i+1);net.append(t);const a=make('div');a.className='node';const k=make('span',String(i+1));k.className='num';a.append(k,document.createTextNode(label));el('nodes').append(a)}
+ el('metrics').replaceChildren(...d.metrics.map(([k,v])=>{const n=make('div');n.append(make('dt',k),make('dd',v));return n}));
+ el('bars').replaceChildren(...d.bars.map(([k,v])=>{const n=make('div');n.className='barline';const m=make('meter');m.min=0;m.max=100;m.value=Math.min(100,Math.max(0,v));m.setAttribute('aria-label',k);n.append(make('span',k),m,make('span',m.value+'%'));return n}));
+ el('steps').replaceChildren(...d.steps.map(s=>make('li',s)));el('takeaway').textContent=d.takeaway;
+}
+el('reset').onclick=()=>{for(const sel of el('controls').querySelectorAll('select'))sel.selectedIndex=0;if(active)render()};
+window.addEventListener('hashchange',show);show();
+
+</script>
+</body></html>

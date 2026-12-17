@@ -1,15 +1,25 @@
 # SFT 201 · Jaringan Komputer
 
-Repositori khusus untuk materi pendamping dan simulasi praktikum mata kuliah SFT 201 Jaringan Komputer.
+Simulator pendamping untuk **Pertemuan 09–15**. Pertemuan 01–08 dan UAS tidak termasuk.
 
-## Materi yang disiapkan
+## Cara menjalankan
 
-- Panduan singkat dan berkas Cisco Packet Tracer (`.pkt`) yang sudah diuji dan dipetakan ke pertemuan.
-- Diagram topologi dan tangkapan layar dari simulasi yang dijalankan.
-- Tautan ke rujukan resmi dan kasus nyata yang mendasari materi.
+Unduh `index.html` melalui tombol **Download raw file** di GitHub, lalu buka dengan browser. Tidak perlu server, login ke simulator, atau koneksi internet untuk menjalankan latihan. Internet hanya diperlukan untuk membuka rujukan.
 
-## Penggunaan
+| Pertemuan | Skenario |
+| --- | --- |
+| 09 | Perencanaan kapasitas, topologi, dan alamat LAN |
+| 10 | Memisahkan perolehan konfigurasi DHCP dari resolusi DNS |
+| 11 | Integrasi dan verifikasi jalur LAN |
+| 12 | Membedakan port akses, trunk, dan keanggotaan VLAN |
+| 13 | Memeriksa rute statis pergi dan pulang |
+| 14 | Menentukan titik gagal dari gejala konektivitas |
+| 15 | Menilai segmentasi dan kebijakan hak akses minimum |
 
-Praktikum dijalankan di lingkungan simulasi. Alamat dan konfigurasi latihan tidak mewakili jaringan operasional. Berkas asli tetap disimpan terpisah; repositori ini tidak memuat kredensial, data mahasiswa, atau berkas ujian.
+Pilih pertemuan, ubah satu pilihan, lalu bandingkan indikator dan diagram. Pilih **Atur ulang** untuk mengembalikan kondisi awal. Tautan fragmen seperti `#p12` membuka pertemuan yang sesuai ketika berkas disajikan sebagai halaman web.
 
-**Status:** repositori telah disiapkan. Modul dan berkas praktikum belum diunggah.
+## Lingkup dan verifikasi
+
+Ini model pembelajaran sintetis, bukan peniruan jaringan operasional atau pengganti Cisco Packet Tracer. Simulator tidak mengirim paket maupun mengambil data jaringan nyata. Sumber resmi tercantum per modul. Berkas praktikum Packet Tracer dikelola terpisah; repo ini tidak memuat kredensial, data mahasiswa, atau soal ujian.
+
+Kode pengembangan ada di `src/` dan pemeriksaan browser di `tests/`. Chromium memeriksa tujuh modul pada viewport 390 dan 1440 piksel, termasuk 146 kombinasi parameter, navigasi, perubahan indikator, dan pengaturan ulang. Untuk membangun ulang, jalankan `python3 src/build.py`, lalu salin hasil `SFT201-Simulasi-P09-P15.html` ke `index.html`.
