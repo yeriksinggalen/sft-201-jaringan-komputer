@@ -5,7 +5,7 @@
 .guide{margin-top:14px}.guide summary{cursor:pointer;font-size:1.15rem;font-weight:680}.guide figure{margin:1em 0}.guide img{display:block;width:100%;height:auto;border:1px solid #ddd8d2;border-radius:10px}.guide figcaption{font-size:.86rem;color:var(--muted);margin-top:.45em}.guide ol{padding-left:1.35em}.guide li{margin:.7em 0}.guide-map{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:#f6f4ef;border-radius:10px}.guide-device{background:#fff1e7;border:1px solid #ddd8d2;border-radius:7px;padding:.5em .7em}.pt-shortcut{display:inline-block;margin-top:.45em}
 [hidden]{display:none!important}
 body{font-size:15px}header{padding-block:14px}.hero{display:flex;justify-content:space-between;align-items:center;border-radius:18px;background:linear-gradient(115deg,#182139,#283652);padding:20px 30px;color:white}.hero svg{width:200px}.hero h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.045em}.hero p{margin:.25em 0;color:#edeffa}
-nav{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 0 20px}nav a{display:flex;flex-direction:column;font-weight:750;align-items:center;padding:7px 2px}nav small{font-weight:500;font-size:.83rem}
+nav{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 0 20px}nav a{display:flex;flex-direction:column;font-weight:750;align-items:center;padding:7px 2px}nav small{font-weight:500;font-size:.83rem}nav a[aria-current] small{color:white}
 .overview p{max-width:95ch}.overview a{font-size:.87rem;margin-right:16px}.pt-shortcut{font-weight:650}
 .row,.toolbar,.modes{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .toolbar{margin:14px 0;justify-content:flex-start;gap:14px}.modes{padding:4px;background:#e9e5df;border-radius:11px;gap:3px}
@@ -13,7 +13,7 @@ button{font-size:.88rem;font-weight:620;min-height:40px;padding:.48em .8em}butto
 .modes button{background:transparent;border:0}.modes [aria-pressed=true],.primary{background:var(--night);color:white}
 #modeinfo,#pininfo,small,#changes,#jump{font-size:.87rem;color:var(--muted)}#jump{color:var(--orange)}
 .card{padding:clamp(14px,1.7vw,21px);min-width:0}.grid{align-items:start}.row h3,.row button{margin:0}
-.controls label,#comparison label{margin:.9em 0 .25em;display:block;font-weight:650}.controls select{border-color:#adb3bb;border-radius:8px;font-size:.93rem;text-overflow:ellipsis}
+.controls label,#comparison label{margin:.9em 0 .25em;display:block;font-weight:650}.controls select{max-width:100%;border-color:#adb3bb;border-radius:8px;font-size:.93rem;text-overflow:ellipsis}
 #pin{width:100%;margin-top:22px}#pininfo{margin:10px 0 5px}
 .board{border-radius:12px;margin:12px 0;background-color:#19243b;background-image:radial-gradient(#384156 1px,transparent 1px);background-size:15px 15px;color:white;overflow:hidden}
 .net{width:100%;display:block}.net text{font:600 13px system-ui;fill:#fff;text-anchor:middle}
