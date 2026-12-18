@@ -30,12 +30,12 @@ Unduh `index.html` melalui tombol **Download raw file** di GitHub, lalu buka den
 
 1. Pilih pertemuan P09–P15. Tautan seperti [P13](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p13) membuka modul secara langsung.
 2. Dalam **Eksplorasi**, pilih **Simpan sebagai acuan** dan ubah satu pengaturan. Gunakan **Telusuri** atau tombol panah untuk melihat bukti per tahap. Di P13, jalur atas menunjukkan permintaan dan jalur bawah menunjukkan balasan.
-3. Buka **Bandingkan hasil**, tuliskan kesimpulan, lalu pilih **Unduh catatan uji** untuk menyimpan konfigurasi dan hasil dalam berkas teks. Acuan dan kesimpulan setiap pertemuan bertahan selama halaman tetap terbuka tanpa dimuat ulang. **Atur ulang** memulihkan konfigurasi dan acuan awal.
+3. Buka **Bandingkan hasil**, lalu pilih **Unduh catatan uji** untuk menyimpan konfigurasi dan hasil dalam berkas teks. Acuan setiap pertemuan bertahan selama halaman tetap terbuka tanpa dimuat ulang. **Atur ulang** memulihkan konfigurasi dan acuan awal.
 4. Pilih **Latihan diagnosis** untuk mencoba satu dari 15 kasus. Setelah jawaban tepat, pilih **Uji solusi di simulator** untuk mengganti acuan dengan kondisi awal kasus dan membandingkannya dengan hasil perubahan. Gunakan **Ganti kasus** untuk melanjutkan ke kasus lain dalam pertemuan yang sama.
 
 ## Komentar dan ulasan
 
-Setiap pertemuan memiliki ruang tersendiri. **Kesimpulan saya** muncul sebagai pratinjau pribadi. Untuk membagikannya, jawab penjumlahan lalu tekan **Kirim kesimpulan sebagai komentar**. Pilih **Tulis ulasan lain** untuk menulis pesan terpisah, atau **Balas** di bawah komentar peserta lain. Tombol **Perbarui** memuat kiriman terbaru.
+Setiap pertemuan memiliki ruang tersendiri. Isi **Ulasan Anda**, jawab penjumlahan, lalu pilih **Kirim komentar**. Gunakan **Balas** untuk menanggapi kiriman lain. Tombol **Perbarui** memuat kiriman terbaru.
 
 Peserta dapat mengosongkan nama samaran agar tampil sebagai Anonim. Nama samaran tidak diverifikasi. Pesan yang dikirim bersifat publik. Jangan sertakan identitas, data kontak atau tautan. Maksimal 800 karakter per komentar dan 30 karakter untuk nama samaran. Catatan uji dan konfigurasi simulasi tetap berada di perangkat.
 

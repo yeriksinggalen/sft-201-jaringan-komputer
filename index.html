@@ -36,8 +36,6 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 #forum .post p{white-space:pre-wrap;line-height:1.55;max-height:24em;overflow:auto;margin:.35em 0}
 #forum .post small{margin-left:.3em}
 #forum .initial{background:#e9eef7;color:#2f4163;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:750}
-#forum #draftCard{border:1px solid #f2d2bd;background:#fff7ef;padding:14px;border-radius:12px;margin:12px 0}
-#draftCard .initial{background:#f9d8bd;color:#803516}
 #forum #postHelp,#forum #postStatus,#forum a{font-size:.9rem}
 #forum #postHelp{color:var(--muted);margin:12px 0 20px;border-bottom:1px solid var(--line);padding-bottom:16px}
 #postActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -54,12 +52,10 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 #forum label{font-weight:650;font-size:.9rem}
 #forum input:not([hidden]){width:100%;font:400 16px system-ui;min-height:42px;padding:8px 11px;border-radius:8px;border:1px solid #aab2bc;display:block;margin-top:5px}
 #forum textarea{font-size:16px;margin-top:6px}
-#forum #switchDraft, #forum .replyButton,#cancelReply{color:var(--orange);border:0;padding:0 .25em;background:transparent;min-height:34px}
+#forum .replyButton,#cancelReply{color:var(--orange);border:0;padding:0 .25em;background:transparent;min-height:34px}
 #replyBox,.replyRef{background:#f4f5f8;border-left:3px solid #94a1b1;padding:6px 12px;border-radius:5px;font-size:.87rem;color:#455367;margin:6px 0;overflow-wrap:anywhere}
 #sendStatus:not(:empty){padding:9px 12px;border-radius:8px;background:#edf1fa;margin-top:12px}
 #sendStatus[data-error=true],#postStatus[data-state=error]{color:#902739;background:#fff2ef}
-#forum #draftCard{margin:8px 0}
-#forum #draftText{max-height:none}
 @media(max-width:490px){#authorFields{grid-template-columns:1fr}}
 </style></head><body>
 <header><strong>SFT 201 <span aria-hidden="true">/</span> Jaringan Komputer</strong><span>Laboratorium pembelajaran</span></header>
@@ -86,17 +82,13 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 <dl class="stats" id="metrics" aria-live="polite"></dl><div class="bars" id="bars"></div><div id="extra"></div></section></div>
 <section class="card steps" id="comparison"><div class="row"><h3>Bandingkan hasil</h3><button id="download">↓ Unduh catatan uji</button></div>
 <p id="changes"></p><table><thead><tr><th>Indikator</th><th>Acuan</th><th>Sekarang</th></tr></thead><tbody id="diff"></tbody></table>
-<label for="note">Kesimpulan saya</label><textarea id="note" rows="2" placeholder="Pengaturan apa yang berubah? Apa buktinya?"></textarea><small>Tulisan Anda muncul sebagai pratinjau pribadi di bawah. Unduh catatan sebelum menutup halaman.</small></section>
+</section>
 <section class="card steps" id="forum" aria-labelledby="forumTitle">
   <div class="row"><div><div class="eyebrow" id="forumLesson"></div><h3 id="forumTitle" tabindex="-1">Komentar dan ulasan</h3></div><button id="refreshPosts">↻ Perbarui</button></div>
   <p id="promptPost"></p>
   <div id="replyBox" hidden><span id="replyTarget"></span> <button id="cancelReply">Batal membalas</button></div>
-  <div class="row"><label for="review" id="writeLabel">Ulasan Anda</label><button id="switchDraft">Tulis ulasan lain</button></div>
+  <div class="row"><label for="review" id="writeLabel">Ulasan Anda</label></div>
   <textarea id="review" rows="3" maxlength="800" placeholder="Bagikan pengalaman atau pertanyaan Anda tentang simulasi ini."></textarea>
-  <article id="draftCard" class="post" hidden>
-    <span class="initial" aria-hidden="true">S</span>
-    <div><strong id="draftName">Saya</strong> <small>Pratinjau pribadi · Belum dikirim</small><p id="draftText"></p></div>
-  </article>
   <div class="row" id="authorFields">
     <label>Nama samaran (opsional)<input id="nickname" type="text" autocomplete="off" maxlength="30" placeholder="Anonim"></label>
     <label><span id="sumLabel">Verifikasi</span><input id="sumInput" autocomplete="off" inputmode="numeric" maxlength="2" placeholder="Hasil"></label>
@@ -414,7 +406,7 @@ el('download').onclick=()=>{
     for(const [k,label,options] of active.controls)lines.push(label+' — '+options.find(([v])=>v===s[k])[1]);
     for(const [label,value] of active.run(s).metrics)lines.push(label+' — '+value);
   }
-  lines.push('','PERUBAHAN',el('changes').textContent,'','KESIMPULAN',el('note').value,'',active.source.join(' '));
+  lines.push('','PERUBAHAN',el('changes').textContent,'',active.source.join(' '));
   const link=make('a');link.download='SFT201-P'+String(active.id).padStart(2,'0')+'-catatan.txt';
   link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
@@ -424,13 +416,12 @@ function show(){
  const m=M.find(m=>Number(location.hash.slice(2))===m.id)||M[0];
  if(!m){el('lesson').textContent='Modul belum tersedia';return}
  if(active===m)return;stop();active=m;
- sessions[m.id]??={base:initial(m),state:initial(m),note:'',caseNo:0};
+ sessions[m.id]??={base:initial(m),state:initial(m),caseNo:0};
  for(const n of nav.children){if(n.firstChild.textContent==='P'+String(m.id).padStart(2,'0')) n.setAttribute('aria-current','true');else n.removeAttribute('aria-current')}
  el('edition').textContent='Pertemuan '+String(m.id).padStart(2,'0');el('lesson').textContent=m.title;el('intro').textContent=m.intro;
  el('source').textContent='Rujukan resmi: '+m.source[0];el('source').href=m.source[1];
  el('controls').replaceChildren();
  for(const [key,label,opts] of m.controls){const l=make('label',label),sel=make('select');l.htmlFor=sel.id='c-'+key;sel.name=key;for(const [v,d] of opts){const o=make('option',d);o.value=v;sel.append(o)}sel.value=session().state[key];sel.onchange=render;el('controls').append(l,sel)}
- el('note').value=session().note;
  el('pininfo').textContent='Acuan berlaku untuk pertemuan ini.';
  mode(false);
  showForum();
@@ -523,37 +514,25 @@ const questions={
   15:'Kapan penolakan akses justru menunjukkan bahwa kebijakan bekerja dengan benar?'
 };
 const lessonCode=id=>'P'+String(id).padStart(2,'0');
-const noteInput=el('note');
 function previewPost(){
   const f=session().forum;
-  const useNote=!!session().note.trim()&&!f.separate&&session().note.trim()!==f.shared;
-  const text=(useNote?session().note:f.draft).trim();
-  el('review').hidden=useNote;
+  const text=f.draft.trim();
   if(el('review').value!==f.draft)el('review').value=f.draft;
-  el('writeLabel').hidden=useNote;
-  el('switchDraft').hidden=!session().note.trim()||session().note.trim()===f.shared||!!f.reply;
-  el('switchDraft').textContent=useNote?'Tulis ulasan lain':'Gunakan kesimpulan saya';
-  el('draftText').textContent=text;
-  el('draftName').textContent=f.name.trim()||'Anonim';
-  el('draftCard').querySelector('.initial').textContent=Array.from(el('draftName').textContent)[0].toUpperCase();
-  el('draftCard').hidden=!useNote;
   el('replyBox').hidden=!f.reply;
   el('replyTarget').textContent=f.reply?'Membalas '+f.reply.name+' · '+f.reply.body.slice(0,90):'';
   el('charCount').textContent=text.length+' / 800'+(text.length>800?' · Persingkat sebelum mengirim.':'');
-  el('sendPost').textContent=f.sending?'Mengirim…':f.reply?'Kirim balasan':useNote?'Kirim kesimpulan sebagai komentar':'Kirim komentar';
+  el('sendPost').textContent=f.sending?'Mengirim…':f.reply?'Kirim balasan':'Kirim komentar';
   el('sendPost').disabled=!!(f.sending||f.loading||!text||text.length>800||!f.challenge||!el('sumInput').value.trim());
-  el('review').disabled=el('nickname').disabled=el('switchDraft').disabled=el('cancelReply').disabled=f.sending;
+  el('review').disabled=el('nickname').disabled=el('cancelReply').disabled=f.sending;
   el('sumInput').disabled=f.sending||!f.challenge;
   el('refreshPosts').disabled=el('morePosts').disabled=!!(f.loading||f.sending);
   el('sendStatus').textContent=f.status;
   el('sendStatus').dataset.error=String(!!f.error);
-  return {text,useNote};
+  return text;
 }
-noteInput.oninput=()=>{const f=session().forum;session().note=noteInput.value;f.status='';if(!f.draft&&!f.reply)f.separate=false;previewPost()};
 el('review').oninput=()=>{const f=session().forum;f.draft=el('review').value;f.status='';previewPost()};
 el('nickname').oninput=()=>{session().forum.name=el('nickname').value;previewPost()};
 el('sumInput').oninput=()=>previewPost();
-el('switchDraft').onclick=()=>{const f=session().forum;f.separate=!f.separate;f.status='';previewPost();if(f.separate)el('review').focus()};
 el('cancelReply').onclick=()=>{const f=session().forum;f.reply=null;f.status='';previewPost()};
 el('forumLink').onclick=e=>{
   e.preventDefault();
@@ -604,7 +583,7 @@ el('refreshPosts').onclick=()=>loadForum(true);
 const course='SFT201';
 const commentsEndpoint='https://script.google.com/macros/s/AKfycby31KnadX_UzmJT46y1SARwfEZnBnQMocWurpzn4Ti2hAu12NojXkuxD_v84kyhK95x1w/exec';
 function prepareRoom(id){
-  const f=session().forum??={items:[],total:0,more:false,draft:'',name:'',shared:'',status:'',sending:false,separate:false};
+  const f=session().forum??={items:[],total:0,more:false,draft:'',name:'',status:'',sending:false};
   el('nickname').value=f.name;
   setChallenge(f.challenge);
   if(f.loaded||f.items.length)renderPosts(f);
@@ -618,7 +597,7 @@ function renderPosts(f){
   el('morePosts').hidden=!f.more;
   el('posts').replaceChildren(...f.items.map(p=>{
     const article=makePost(p.name,p.body,p.time), content=article.lastChild;
-    const badge=make('small',p.reply?'Balasan':p.kind==='kesimpulan'?'Kesimpulan belajar':'Ulasan');
+    const badge=make('small',p.reply?'Balasan':'Ulasan');
     badge.style.cssText='display:inline-block;margin:0 8px 0 0;border-radius:6px;background:#fff0e2;color:#89330d;padding:2px 7px;font-weight:650';
     content.prepend(badge);
     if(p.reply){
@@ -630,7 +609,7 @@ function renderPosts(f){
     reply.className='replyButton';reply.setAttribute('aria-label','Balas komentar '+p.name);
     reply.onclick=()=>{
       if(f.sending)return;
-      f.reply=p;f.separate=true;f.status='';previewPost();el('review').focus();
+      f.reply=p;f.status='';previewPost();el('review').focus();
       el('replyBox').scrollIntoView({block:'center'});
     };
     content.append(reply);return article;
@@ -677,15 +656,15 @@ const sendErrors={
 };
 el('sendPost').onclick=async()=>{
   const id=active.id,f=session().forum;
-  const {text,useNote}=previewPost();
+  const text=previewPost();
   if(f.sending||f.loading||el('sendPost').disabled)return;
-  const payload={course,kind:useNote?'kesimpulan':'ulasan',lesson:id,name:f.name.trim(),body:text,reply:f.reply?.id||'',key:f.challenge.key,answer:el('sumInput').value.trim(),website:el('website').value};
+  const payload={course,kind:'ulasan',lesson:id,name:f.name.trim(),body:text,reply:f.reply?.id||'',key:f.challenge.key,answer:el('sumInput').value.trim(),website:el('website').value};
   f.sending=true;f.error=false;f.status='Menunggu konfirmasi penyimpanan…';previewPost();
   try{
     const data=await requestForum('',{method:'POST',body:JSON.stringify(payload)});
     if(!data.ok||data.lesson!==id||!data.item?.id)throw Error(data.error||'save');
-    if(useNote)f.shared=text;else f.draft='';
-    f.reply=null;f.separate=true;f.status='Komentar berhasil diterbitkan di '+lessonCode(id)+'.';
+    f.draft='';
+    f.reply=null;f.status='Komentar berhasil diterbitkan di '+lessonCode(id)+'.';
     f.items.unshift(data.item);f.total++;f.challenge=null;
     if(active.id===id){renderPosts(f);setChallenge(null)}
   }catch(e){
@@ -860,7 +839,6 @@ show();
     .hint{margin:6px 0 12px;color:#415b6b}
     .notes{display:grid;gap:10px;grid-template-columns:1fr 1fr}
     label{display:block;font-weight:630}
-    label:last-child{grid-column:1/-1}
     input,textarea{display:block;margin-top:5px;resize:vertical;font:400 16px/1.5 system-ui;color:#142f46;background:#fff;padding:9px 11px;border-radius:8px;border:1px solid #9eafbe;width:100%;min-width:0}
     .end{margin:10px 0 4px}.end span{flex:1 1 200px;font-size:13px;color:#4a606c}
     .save{background:#173747;color:white;padding:9px 14px}.save:disabled{opacity:.5;cursor:default}
@@ -1165,7 +1143,7 @@ show();
     cancelPlay();
     active=id;
     const [key,title,one,two,three,question]=byID.get(id);
-    const values=notes.get(id)||['','',''];
+    const values=notes.get(id)||['',''];
     const url=moodle?'<a target="_blank" rel="noopener" href="https://elearning.atmajaya.ac.id/lms/course/section.php?id='+moodle[rows.findIndex(r=>r[0]===id)]+'">Moodle ↗</a>':'';
     view.innerHTML=`<style>${style}</style>
       <section class="panel" aria-label="Panduan belajar">
@@ -1176,8 +1154,8 @@ show();
           <p class="q">${question}</p>
           ${casePanel(id,[one,two,three])}
           <details><summary>Bandingkan dua percobaan</summary>
-            <p class="hint">Catat kondisi awal dan hasilnya. Ubah satu pilihan di simulasi, lalu jelaskan perbedaan yang terlihat.</p>
-            <div class="notes">${['A · Kondisi awal dan hasil','B · Perubahan dan hasil','Kesimpulan berdasarkan bukti'].map((text,i)=>'<label>'+text+'<textarea autocomplete="off" rows="2" maxlength="3000" placeholder="'+['Apa yang Anda amati?','Apa yang berubah?','Bukti mana yang mendukung jawaban Anda?'][i]+'"></textarea></label>').join('')}</div>
+            <p class="hint">Catat kondisi awal dan hasilnya. Ubah satu pilihan di simulasi, lalu catat hasil kedua dengan ukuran yang sama.</p>
+            <div class="notes">${['A · Kondisi awal dan hasil','B · Perubahan dan hasil'].map((text,i)=>'<label>'+text+'<textarea autocomplete="off" rows="2" maxlength="3000" placeholder="'+['Apa yang Anda amati?','Apa yang berubah?'][i]+'"></textarea></label>').join('')}</div>
             <div class="end"><span>Catatan pribadi hanya ada di halaman ini. Unduh sebelum memuat ulang atau berpindah halaman.</span><button type="button" class="save">Unduh catatan .txt</button></div>
           </details>
         </div>
@@ -1198,7 +1176,7 @@ show();
     update();
     save.onclick=()=>{
       const data=[code+' · P'+key+' · '+title,question,[one,two,three].join(' → '),
-        'A · Kondisi awal dan hasil',values[0],'B · Perubahan dan hasil',values[1],'Kesimpulan berdasarkan bukti',values[2]];
+        'A · Kondisi awal dan hasil',values[0],'B · Perubahan dan hasil',values[1]];
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([data.join('\n\n')],{type:'text/plain;charset=utf-8'}));
       link.download=code.replace(' ','')+'-P'+key+'-catatan.txt';
