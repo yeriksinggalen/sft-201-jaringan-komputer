@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekap belajar · Simulasi mata kuliah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d2b44;background:#f7f6f3;font:15px/1.55 system-ui,sans-serif}main{max-width:1170px;margin:auto;padding:24px clamp(13px,3vw,34px) 48px}header,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding-bottom:16px}header b{font-size:.79rem;letter-spacing:.11em;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.18;letter-spacing:-.04em}h2{font-size:1.18rem;letter-spacing:-.02em}button,input,select{border:1px solid #c8ced8;border-radius:8px;min-height:42px;padding:8px 12px;color:#17243b;font:inherit;background:white;max-width:100%;min-width:0}button{font-weight:600;cursor:pointer}button:hover{border-color:#bd4a22}button:disabled{cursor:default;opacity:.55}button.primary{background:#ac3917;color:white;border-color:#ac3917}a{color:#9d3314;font-weight:600;text-underline-offset:3px}
+.hero{background:#192640;color:#fff;border-radius:17px;padding:clamp(19px,3vw,33px)}.hero p{color:#d6dfed;margin:8px 0 24px;max-width:75ch}.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.counts div{border-top:1px solid #56637a;padding-top:12px}.counts b{display:block;font-size:1.75rem;color:#ffc091;font-variant-numeric:tabular-nums}.panel{margin-top:16px;background:white;padding:clamp(14px,2vw,24px);border:1px solid #dfded9;border-radius:14px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:12px;margin:18px 0 12px}label{font-weight:650;font-size:.88rem}label>*{display:block;width:100%;margin-top:6px;font-size:16px;font-weight:400}.sub,small{color:#526078;font-size:.88rem}
+#links{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.course{text-align:left;line-height:1.4;display:flex;flex-direction:column;gap:4px;font-size:.96rem;padding:12px}.course small{font-weight:400;line-height:1.4}.course span{color:#9c391b;font-size:.84rem}.course[aria-pressed=true]{background:#fff2e7;border-color:#c75021}.course:hover{background:#fff7ef}
+article{padding:18px 0;border-top:1px solid #e2e5e9;overflow-wrap:anywhere}article p{white-space:pre-wrap;padding:10px 0;font-size:1rem}.meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:6px}.kind{background:#e9f0fb;color:#234772;font-weight:650;padding:3px 9px;border-radius:6px;font-size:.83rem}.kesimpulan{background:#ffede0;color:#8c300e}.balasan{background:#f0eafd;color:#4c367a}#results{margin-top:14px}#empty{padding:20px;background:#f5f6fa;border-radius:10px;color:#43516a}#status{margin:8px 0}#actions{display:flex;gap:8px;flex-wrap:wrap}footer{margin:16px 0}blockquote{margin:10px 0 0;padding:8px 12px;border-left:3px solid #aab5c7;background:#f4f6fa}
+@media(max-width:800px){#links,.filters,.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.course{padding:9px}.hero{padding:20px}.counts div{font-size:.82rem}.counts b{font-size:1.45rem}.panel{padding:14px}}
+@media(max-width:450px){.filters{grid-template-columns:1fr}#links{gap:6px}.course small{font-size:.81rem}.row{gap:6px}}
+</style>
+<main>
+<header><b>Simulasi mata kuliah</b><div id="actions"><button id="refresh">↻ Perbarui</button><button class="primary" id="csv" disabled>Unduh CSV</button></div></header>
+<section class="hero"><h1>Rekap belajar dan diskusi</h1><p>Telusuri apa yang peserta pelajari, pertanyaan mereka, dan tanggapan teman sekelas. Angka di bawah mengikuti filter yang dipilih.</p>
+<div class="counts"><div><b id="summary">—</b>Kesimpulan belajar</div><div><b id="reviews">—</b>Ulasan</div><div><b id="replies">—</b>Balasan</div><div><b id="meetings">—</b>Pertemuan dengan kiriman</div></div></section>
+<section class="panel"><div class="row"><h2>Delapan mata kuliah</h2><button id="clear">Hapus filter</button></div><div id="links"></div>
+<p class="sub">Setiap kartu menunjukkan jumlah kiriman publik di seluruh pertemuan mata kuliah tersebut. Pilih kartu untuk menyaring rekap.</p></section>
+<section class="panel"><div class="row"><h2 id="heading">Kiriman terbaru</h2><a id="visit" hidden target="_blank" rel="noopener noreferrer">Buka simulasi ↗</a></div>
+<div class="filters"><label>Mata kuliah<select id="course"><option value="">Semua mata kuliah</option></select></label><label>Pertemuan<select id="lesson"></select></label>
+<label>Jenis kiriman<select id="kind"><option value="">Semua jenis</option><option value="kesimpulan">Kesimpulan belajar</option><option value="ulasan">Ulasan</option><option value="balasan">Balasan</option></select></label>
+<label>Cari kiriman<input id="search" type="search" placeholder="Topik, isi atau nama samaran"></label></div>
+<div id="status" role="status" class="sub"></div>
+<div id="results"></div><p id="empty" hidden></p><button id="next" hidden>Tampilkan lebih banyak</button></section>
+<footer class="sub">Rekap publik ini hanya memuat tulisan yang sengaja dibagikan peserta. Draf pribadi dan aktivitas simulasi tidak dicatat. Nama samaran tidak diverifikasi. Jumlah kiriman tidak menunjukkan kehadiran atau jumlah mahasiswa unik.</footer>
+</main>
+<script>
+'use strict';
+const names={PAR103:'Geografi dan Tata Ruang Pariwisata',PAR203:'Digitalisasi dan Smart Tourism',PAR207:'Manajemen Jaringan dan Kemitraan Pariwisata',PAR209:'Analisis Data dan Perilaku Wisatawan',PAR307:'Komunikasi Digital dalam Pariwisata',PMB102:'Perencanaan dan Pengembangan Produk Pariwisata',SFT201:'Jaringan Komputer',SFT401:'Audit Sistem Informasi'};
+const urls={"PMB102":"pmb-102-perencanaan-dan-pengembangan-produk-pariwisata","PAR207":"par-207-manajemen-jaringan-dan-kemitraan-pariwisata","PAR307":"par-307-komunikasi-digital-dalam-pariwisata","PAR203":"par-203-digitalisasi-dan-smart-tourism","PAR209":"par-209-analisis-data-dan-perilaku-wisatawan","PAR103":"par103geografidantataruangpariwisata","SFT201":"sft-201-jaringan-komputer","SFT401":"sft-401-audit-sistem-informasi"};
+const topics={"PMB102":{"1":"Produk, pengalaman, dan nilai","2":"Pasar, kebutuhan, dan value proposition","3":"Audit potensi dan aset komunitas","4":"Siklus produk, positioning, dan diferensiasi","5":"Perjalanan pengunjung dan titik layanan","6":"Mengembangkan ide bersama komunitas","7":"Concept sheet dan uji kelayakan awal","9":"Kemasan produk, rute, dan durasi","10":"Costing, pricing, dan BEP","11":"Cerita, kanal, dan ajakan bertindak","12":"Blueprint, SOP, dan risiko","13":"Uji konsep, umpan balik, dan indikator","14":"Membandingkan praktik, bukan menyalin produk","15":"Keputusan akhir dan pitch produk"},"PAR207":{"9":"Tantangan dan Solusi Jejaring Kemitraan","10":"Manajemen Konflik dan Kepercayaan dalam Kemitraan Pariwisata","11":"Perancangan Strategi Kolaborasi dan Tata Kelola Kemitraan Pariwisata","12":"Evaluasi Kinerja dan Efektivitas Kemitraan Destinasi Pariwisata","13":"Evaluasi Dampak Sosial, Ekonomi, Lingkungan, dan Keberlanjutan Kemitraan Pariwisata","14":"Evaluasi Tata Kelola, Akuntabilitas, dan Ketahanan Jejaring Kemitraan Pariwisata","15":"Evaluasi Akhir, Pembaruan Strategi, dan Keberlanjutan Kemitraan Pariwisata"},"PAR307":{"1":"Ekosistem komunikasi digital","2":"Perjalanan wisatawan digital","3":"Kanal dan touchpoint","4":"Pesan dan Storytelling","5":"Etika, Privasi, dan Aksesibilitas","6":"Media Sosial dalam Pariwisata","7":"Pilar dan Kalender Konten","9":"Komunitas dan social listening","10":"Reputasi dan respons krisis","11":"Influencer dan Kreator Konten","12":"Tujuan, audiens, kanal, dan CTA","13":"Produksi konten kampanye","14":"Analitik kampanye dan KPI","15":"Evaluasi dan integrasi"},"PAR203":{"1":"Pengantar Digitalisasi dan Smart Tourism","2":"Ekosistem Smart Tourism dan Smart Destination","3":"Platform Digital dalam Pariwisata","4":"Big Data dan Tourism Analytics","5":"IoT dan Infrastruktur Smart Tourism","6":"Transformasi Digital dalam Bisnis Pariwisata","7":"Artificial Intelligence dalam Pariwisata","9":"Benchmark destinasi","10":"Pengalaman AR dan VR","11":"Privasi dan inklusivitas","12":"Identifikasi masalah dan kebutuhan","13":"Perancangan solusi","14":"Prototipe dan arsitektur","15":"Evaluasi dan implementasi"},"PAR209":{"1":"Dari data ke insight","2":"Membedakan motivasi, kepuasan, dan loyalitas","3":"Survei, wawancara, dan observasi","4":"Sampling, bias, dan privasi","5":"Mengubah data mentah menjadi data siap analisis","6":"Frekuensi, persentase, dan tabulasi silang","7":"Grafik yang menampilkan skala dengan jujur","9":"Membaca segmen pengunjung","10":"Jalur keputusan dan pengalaman kunjungan","11":"Membaca tema dan sentimen ulasan","12":"Membedakan tren, musim, dan anomali","13":"Membaca arus dan lama singgah","14":"Menggabungkan sumber yang berbeda","15":"Dari insight ke rekomendasi bertanggung jawab"},"PAR103":{"1":"Lokasi absolut, lokasi relatif, dan tempat","2":"Simpul, jaringan, dan hierarki kawasan","3":"Ketinggian, kelerengan, dan kelayakan jalur","4":"Sebaran kunjungan dan manfaat antardesa","5":"Zonasi dan kesesuaian pemanfaatan ruang","6":"Skala peta dan pengukuran jarak","7":"Lapisan data dan kueri atribut dalam SIG","9":"Buffer jarak dan jangkauan jaringan","10":"Tumpang susun berbobot untuk lokasi homestay","11":"Tekanan kunjungan, kapasitas, dan risiko","12":"Tujuan, audiens, variabel, dan klasifikasi","13":"Simbol, warna, dan keterbacaan","14":"Kelengkapan elemen peta tematik","15":"Dari peta ke bukti dan rekomendasi"},"SFT201":{"9":"Perencanaan kapasitas dan topologi LAN","10":"DHCP dan DNS","11":"Verifikasi LAN","12":"VLAN dan trunk","13":"Routing statis","14":"Troubleshooting konektivitas","15":"Segmentasi dan hak minimum"},"SFT401":{"1":"Pengantar Audit Sistem Informasi","2":"Siklus Audit Sistem Informasi","3":"Etika dan Profesionalisme Auditor","4":"Audit Berbasis Risiko","5":"Perencanaan Audit","6":"Pengendalian Umum TI","7":"Pengendalian Aplikasi dan Integritas Data","9":"Audit Hak Akses Sistem","10":"Audit Tata Kelola TI dengan COBIT","11":"Bukti Audit dan Analitik Data","12":"Pelaksanaan Audit dan Kertas Kerja","13":"Temuan Audit dan Penilaian Risiko","14":"Rekomendasi dan Tindak Lanjut","15":"Pelaporan dan Komunikasi Hasil Audit"}};
+const endpoint="https://script.google.com/macros/s/AKfycby31KnadX_UzmJT46y1SARwfEZnBnQMocWurpzn4Ti2hAu12NojXkuxD_v84kyhK95x1w/exec?report=1";
+const $=id=>document.getElementById(id),make=(tag,t)=>{const v=document.createElement(tag);if(t!==undefined)v.textContent=t;return v};
+const kinds={kesimpulan:'Kesimpulan belajar',ulasan:'Ulasan',balasan:'Balasan'};
+const course=$('course'),lesson=$('lesson'),kind=$('kind'),search=$('search');
+const code=c=>c.replace(/(\d)/,' $1'), pad=n=>String(n).padStart(2,'0');
+const date=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB';
+const visit=(c,l)=>'https://yeriksinggalen.github.io/'+urls[c]+'/'+(!l?'':c==='SFT401'?(+l===9?'p09.html#p09':'module.html?p='+pad(l)):'#p'+pad(l));
+let all=[],rows=[],limit=20,loaded=false;
+for(const c of Object.keys(names))course.add(new Option(code(c),c));
+function options(){
+  const prev=lesson.value;
+  lesson.replaceChildren(new Option('Semua pertemuan',''));
+  for(let n=1;n<=15;n++)if(n!==8&&(!course.value||topics[course.value][n]))lesson.add(new Option('P'+pad(n),n));
+  if([...lesson.options].some(o=>o.value===prev))lesson.value=prev;
+}
+function cards(){
+  const buttons=Object.keys(names).map(c=>{
+    const count=all.filter(p=>p.course===c).length;
+    const b=make('button');b.className='course';b.setAttribute('aria-pressed',String(course.value===c));
+    b.append(make('strong',code(c)),make('small',names[c]),make('span',(loaded?count+' kiriman · ':'')+Object.keys(topics[c]).length+' pertemuan'));
+    b.onclick=()=>{course.value=course.value===c?'':c;lesson.value='';options();update();$('heading').scrollIntoView({block:'start'})};
+    return b;
+  });$('links').replaceChildren(...buttons);
+}
+function render(){
+  const out=$('results');out.replaceChildren();
+  for(const post of rows.slice(0,limit)){
+    const item=make('article'),line=make('div'),label=make('span',kinds[post.kind]),link=make('a','Buka simulasi ↗');
+    line.className='meta';label.className='kind '+post.kind;
+    link.href=visit(post.course,post.lesson);link.target='_blank';link.rel='noopener noreferrer';
+    line.append(label,make('strong',post.name),make('small',date(post.time)));
+    item.append(make('strong',code(post.course)+' · P'+pad(post.lesson)+' · '+topics[post.course][post.lesson]),line);
+    if(post.reply){const parent=all.find(x=>x.course===post.course&&x.lesson===post.lesson&&x.id===post.reply);if(parent)item.append(make('blockquote',parent.name+' · '+parent.body.slice(0,180)))}
+    item.append(make('p',post.body),link);out.append(item);
+  }
+  $('next').hidden=limit>=rows.length;
+}
+function update(){
+  const c=course.value,l=lesson.value,k=kind.value,q=search.value.trim().toLowerCase();
+  rows=all.filter(p=>(!c||p.course===c)&&(!l||p.lesson===+l)&&(!k||p.kind===k)&&(!q||[p.body,p.name,topics[p.course][p.lesson]].join(' ').toLowerCase().includes(q)));
+  for(const [id,key] of [['summary','kesimpulan'],['reviews','ulasan'],['replies','balasan']])$(id).textContent=loaded?rows.filter(p=>p.kind===key).length:'—';
+  $('meetings').textContent=loaded?new Set(rows.map(p=>p.course+p.lesson)).size:'—';
+  $('csv').disabled=!rows.length;
+  $('heading').textContent=loaded?'Kiriman terbaru ('+rows.length+')':'Kiriman terbaru';
+  $('visit').hidden=!c;if(c)$('visit').href=visit(c,l);
+  $('empty').hidden=!!rows.length||!loaded;
+  $('empty').textContent=all.length?'Tidak ada kiriman yang sesuai dengan filter.':'Belum ada kiriman publik. Kesimpulan dan ulasan akan muncul setelah peserta mengirimkannya di simulator.';
+  cards();limit=20;render();
+}
+async function load(){
+  $('refresh').disabled=true;$('status').textContent='Mengambil kiriman publik…';
+  try{
+    const res=await fetch(endpoint,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});
+    const data=await res.json();if(!data.ok||!Array.isArray(data.items))throw Error();
+    all=data.items.filter(x=>Object.hasOwn(names,x.course)&&topics[x.course][x.lesson]&&Object.hasOwn(kinds,x.kind));
+    loaded=true;$('status').textContent='Diperbarui '+date(Date.now());update();
+  }catch{$('status').textContent='Rekap belum dapat diperbarui. Periksa koneksi lalu coba lagi.'}
+  finally{$('refresh').disabled=false}
+}
+$('next').onclick=()=>{limit+=20;render()};
+$('clear').onclick=()=>{course.value=lesson.value=kind.value=search.value='';options();update()};
+course.onchange=()=>{options();update()};lesson.onchange=kind.onchange=search.oninput=update;
+$('refresh').onclick=load;
+$('csv').onclick=()=>{
+  const cell=value=>{let s=String(value??'');if(/^[\s\uFEFF]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+  const data=[['Mata kuliah','Pertemuan','Topik','Jenis','Nama samaran','Waktu WIB','Isi','ID','Membalas ID'],...rows.map(p=>[code(p.course),'P'+pad(p.lesson),topics[p.course][p.lesson],kinds[p.kind],p.name,date(p.time),p.body,p.id,p.reply])];
+  const a=make('a');a.download='Rekap-'+(course.value||'semua')+(lesson.value?'-P'+pad(lesson.value):'')+'.csv';
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+options();update();load();
+</script></html>

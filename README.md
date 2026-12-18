@@ -31,6 +31,10 @@ Peserta dapat mengosongkan nama samaran agar tampil sebagai Anonim. Nama samaran
 
 Komentar disimpan di properti proyek Google Apps Script khusus SFT 201. Pemilik dapat meninjau konten melalui Project Settings → Script Properties. Setiap properti komentar memiliki awalan p, nomor pertemuan, dan ID komentar. Apabila kapasitas tercapai, layanan menolak kiriman baru tanpa menghapus riwayat. Untuk menguji perilaku antarmuka dengan dua sesi lokal, jalankan `node tests/comments-test.cjs` dengan jsdom terpasang. Pengujian ini memakai layanan tiruan sehingga tidak memublikasikan data uji.
 
+## Rekap lintas mata kuliah
+
+[Rekap belajar dan diskusi](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/rekap.html) merangkum kiriman publik dari delapan mata kuliah. Filter berdasarkan mata kuliah, pertemuan, jenis, atau kata kunci. Tombol Unduh CSV menyertakan hasil yang sesuai filter. Angka merupakan jumlah kiriman sukarela, bukan jumlah peserta atau nilai. Layanan Apps Script memakai properti terpisah untuk setiap mata kuliah dan pertemuan.
+
 ## Lingkup dan verifikasi
 
 Ini model pembelajaran sintetis, bukan peniruan jaringan operasional atau pengganti Cisco Packet Tracer. Simulator tidak mengirim paket maupun mengambil data jaringan nyata. Sumber resmi tercantum per modul. Berkas praktikum Packet Tracer dikelola terpisah; repo ini tidak memuat kredensial, data mahasiswa, atau soal ujian.

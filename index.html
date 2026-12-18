@@ -601,6 +601,7 @@ function showForum(){
 }
 el('refreshPosts').onclick=()=>loadForum(true);
 
+const course='SFT201';
 const commentsEndpoint='https://script.google.com/macros/s/AKfycby31KnadX_UzmJT46y1SARwfEZnBnQMocWurpzn4Ti2hAu12NojXkuxD_v84kyhK95x1w/exec';
 function prepareRoom(id){
   const f=session().forum??={items:[],total:0,more:false,draft:'',name:'',shared:'',status:'',sending:false,separate:false};
@@ -617,6 +618,9 @@ function renderPosts(f){
   el('morePosts').hidden=!f.more;
   el('posts').replaceChildren(...f.items.map(p=>{
     const article=makePost(p.name,p.body,p.time), content=article.lastChild;
+    const badge=make('small',p.reply?'Balasan':p.kind==='kesimpulan'?'Kesimpulan belajar':'Ulasan');
+    badge.style.cssText='display:inline-block;margin:0 8px 0 0;border-radius:6px;background:#fff0e2;color:#89330d;padding:2px 7px;font-weight:650';
+    content.prepend(badge);
     if(p.reply){
       const ref=f.items.find(x=>x.id===p.reply);
       const context=make('div',ref?'Membalas '+ref.name+' · '+ref.body.slice(0,95)+(ref.body.length>95?'…':''):'Balasan untuk komentar sebelumnya');
@@ -650,7 +654,7 @@ async function loadForum(force=false,more=false){
   const cursor=more?f.items.at(-1)?.time:0;
   forumStatus('Memuat komentar…');previewPost();
   try{
-    const data=await requestForum('?lesson='+id+(cursor?'&before='+cursor:''));
+    const data=await requestForum('?course='+course+'&lesson='+id+(cursor?'&before='+cursor:''));
     if(!data.ok||data.lesson!==id||!Array.isArray(data.items)||!data.key)throw Error('room');
     f.items=cursor?[...f.items,...data.items]:data.items;
     f.total=data.total;f.more=data.more;f.loaded=Date.now();
@@ -675,7 +679,7 @@ el('sendPost').onclick=async()=>{
   const id=active.id,f=session().forum;
   const {text,useNote}=previewPost();
   if(f.sending||f.loading||el('sendPost').disabled)return;
-  const payload={lesson:id,name:f.name.trim(),body:text,reply:f.reply?.id||'',key:f.challenge.key,answer:el('sumInput').value.trim(),website:el('website').value};
+  const payload={course,kind:useNote?'kesimpulan':'ulasan',lesson:id,name:f.name.trim(),body:text,reply:f.reply?.id||'',key:f.challenge.key,answer:el('sumInput').value.trim(),website:el('website').value};
   f.sending=true;f.error=false;f.status='Menunggu konfirmasi penyimpanan…';previewPost();
   try{
     const data=await requestForum('',{method:'POST',body:JSON.stringify(payload)});
