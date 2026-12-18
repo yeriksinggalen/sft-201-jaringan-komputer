@@ -27,12 +27,46 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 #case h3{margin:15px 0}#answers{display:grid;gap:8px}#answers button{text-align:left;padding:12px 15px}#answers .wrong{color:#822641;background:#ffeff2}#answers .right{color:white;background:var(--night);opacity:1}
 @media(max-width:775px){.hero{padding:14px 18px}nav{gap:4px}nav small{display:none}nav a{font-size:.8rem;justify-content:center}.controls{margin-bottom:0}.toolbar{gap:7px}.modes button{font-size:.82rem}.row h3{font-size:1.04rem}.grid{grid-template-columns:minmax(0,1fr)}#modeinfo{font-size:.8rem}.trace{gap:7px;padding:8px}.trace button{padding:3px 9px}td,th{padding:6px;font-size:.82rem}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.controls select{font-size:16px}.hero p{font-size:.9rem}}
 @media(prefers-reduced-motion:no-preference){.travel{stroke-dasharray:6 9;animation:move 1.15s linear infinite}@keyframes move{to{stroke-dashoffset:-45}}}
+
+#forum {scroll-margin:16px}
+#forum h3{font-size:1.3rem;margin:.2em 0 0}
+#forum p{margin:.6em 0;overflow-wrap:anywhere}
+#forum #promptPost {color:var(--muted);margin:.6em 0 1em}
+#forum .post{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#forum .post p{white-space:pre-wrap;line-height:1.55;max-height:24em;overflow:auto;margin:.35em 0}
+#forum .post small{margin-left:.3em}
+#forum .initial{background:#e9eef7;color:#2f4163;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:750}
+#forum #draftCard{border:1px solid #f2d2bd;background:#fff7ef;padding:14px;border-radius:12px;margin:12px 0}
+#draftCard .initial{background:#f9d8bd;color:#803516}
+#forum #postHelp,#forum #postStatus,#forum a{font-size:.9rem}
+#forum #postHelp{color:var(--muted);margin:12px 0 20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+#postActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#postActions .primary{background:var(--orange)}
+#forum #postStatus{color:var(--muted)}
+#forum #postStatus:empty{display:none}
+#forum #postStatus[data-state="empty"]{background:#f5f6fa;border-radius:10px;padding:12px 15px}
+#forum .post a{font-weight:650}
+#forum button:disabled{opacity:.7}
+@media(max-width:530px){#forum .initial{width:30px;height:30px}#forum .post small{display:block;margin:0}#forum .post{gap:8px}#forum h3{font-size:1.12rem}}
+
+
+#authorFields{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr);gap:12px;margin:14px 0}
+#forum label{font-weight:650;font-size:.9rem}
+#forum input:not([hidden]){width:100%;font:400 16px system-ui;min-height:42px;padding:8px 11px;border-radius:8px;border:1px solid #aab2bc;display:block;margin-top:5px}
+#forum textarea{font-size:16px;margin-top:6px}
+#forum #switchDraft, #forum .replyButton,#cancelReply{color:var(--orange);border:0;padding:0 .25em;background:transparent;min-height:34px}
+#replyBox,.replyRef{background:#f4f5f8;border-left:3px solid #94a1b1;padding:6px 12px;border-radius:5px;font-size:.87rem;color:#455367;margin:6px 0;overflow-wrap:anywhere}
+#sendStatus:not(:empty){padding:9px 12px;border-radius:8px;background:#edf1fa;margin-top:12px}
+#sendStatus[data-error=true],#postStatus[data-state=error]{color:#902739;background:#fff2ef}
+#forum #draftCard{margin:8px 0}
+#forum #draftText{max-height:none}
+@media(max-width:490px){#authorFields{grid-template-columns:1fr}}
 </style></head><body>
 <header><strong>SFT 201 <span aria-hidden="true">/</span> Jaringan Komputer</strong><span>Laboratorium pembelajaran</span></header>
 <main><section class="hero"><div><h1>Lab Jaringan</h1><p>Ubah satu pengaturan, telusuri dampaknya, lalu bandingkan hasil uji.</p></div>
 <svg viewBox="0 0 236 90" aria-hidden="true"><g stroke="#ffbc88" stroke-width="2" fill="none"><path d="M15 20h39l27 25h78l24-25h38M15 70h39l27-25m78 0 24 25h38"/><g fill="#20263a"><circle cx="15" cy="20" r="8"/><circle cx="15" cy="70" r="8"/><circle cx="221" cy="20" r="8"/><circle cx="221" cy="70" r="8"/></g><rect x="98" y="25" width="43" height="40" rx="10" fill="#ffbc88"/><path stroke="#20263a" d="M106 39h25l-6-6m8 17h-25l6 6"/></g></svg></section>
 <nav id="modules" aria-label="Pilih pertemuan"></nav>
-<section class="overview" aria-labelledby="lesson"><div class="eyebrow" id="edition"></div><h2 id="lesson">Memuat modul…</h2><p id="intro"></p><a id="source" target="_blank" rel="noopener noreferrer"></a> <a class="pt-shortcut" id="pt-shortcut" href="#pt-guide">↓ Buka panduan Cisco Packet Tracer</a></section>
+<section class="overview" aria-labelledby="lesson"><div class="eyebrow" id="edition"></div><h2 id="lesson">Memuat modul…</h2><p id="intro"></p><a id="source" target="_blank" rel="noopener noreferrer"></a> <a class="pt-shortcut" id="pt-shortcut" href="#pt-guide">↓ Buka panduan Cisco Packet Tracer</a> <a href="#forum" class="pt-shortcut" id="forumLink">↓ Komentar dan ulasan</a></section>
 <div class="toolbar"><div class="modes" role="group" aria-label="Mode simulasi">
 <button id="explore" aria-pressed="true">Eksplorasi</button><button id="challenge" aria-pressed="false">Latihan diagnosis</button></div>
 <span id="modeinfo"></span></div>
@@ -52,9 +86,32 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 <dl class="stats" id="metrics" aria-live="polite"></dl><div class="bars" id="bars"></div><div id="extra"></div></section></div>
 <section class="card steps" id="comparison"><div class="row"><h3>Bandingkan hasil</h3><button id="download">↓ Unduh catatan uji</button></div>
 <p id="changes"></p><table><thead><tr><th>Indikator</th><th>Acuan</th><th>Sekarang</th></tr></thead><tbody id="diff"></tbody></table>
-<label for="note">Kesimpulan saya</label><textarea id="note" rows="2" placeholder="Pengaturan apa yang berubah? Apa buktinya?"></textarea><small>Unduh catatan sebelum menutup halaman. Catatan hanya tersimpan selama sesi ini.</small></section>
+<label for="note">Kesimpulan saya</label><textarea id="note" rows="2" placeholder="Pengaturan apa yang berubah? Apa buktinya?"></textarea><small>Tulisan Anda muncul sebagai pratinjau pribadi di bawah. Unduh catatan sebelum menutup halaman.</small></section>
+<section class="card steps" id="forum" aria-labelledby="forumTitle">
+  <div class="row"><div><div class="eyebrow" id="forumLesson"></div><h3 id="forumTitle" tabindex="-1">Komentar dan ulasan</h3></div><button id="refreshPosts">↻ Perbarui</button></div>
+  <p id="promptPost"></p>
+  <div id="replyBox" hidden><span id="replyTarget"></span> <button id="cancelReply">Batal membalas</button></div>
+  <div class="row"><label for="review" id="writeLabel">Ulasan Anda</label><button id="switchDraft">Tulis ulasan lain</button></div>
+  <textarea id="review" rows="3" maxlength="800" placeholder="Bagikan pengalaman atau pertanyaan Anda tentang simulasi ini."></textarea>
+  <article id="draftCard" class="post" hidden>
+    <span class="initial" aria-hidden="true">S</span>
+    <div><strong id="draftName">Saya</strong> <small>Pratinjau pribadi · Belum dikirim</small><p id="draftText"></p></div>
+  </article>
+  <div class="row" id="authorFields">
+    <label>Nama samaran (opsional)<input id="nickname" type="text" autocomplete="off" maxlength="30" placeholder="Anonim"></label>
+    <label><span id="sumLabel">Verifikasi</span><input id="sumInput" autocomplete="off" inputmode="numeric" maxlength="2" placeholder="Hasil"></label>
+    <input hidden tabindex="-1" id="website" autocomplete="off" aria-hidden="true">
+  </div>
+  <div id="postActions"><button class="primary" id="sendPost">Kirim komentar</button><small id="charCount"></small></div>
+  <div id="sendStatus" role="status"></div>
+  <p id="postHelp">Komentar yang dikirim dapat dibaca siapa saja. Gunakan nama samaran atau biarkan kosong. Hindari NIM, nomor telepon, alamat surel, dan tautan.</p>
+  <div class="row"><strong id="totalPosts"></strong><small>Terbaru dahulu</small></div>
+  <p id="postStatus" role="status"></p>
+  <div id="posts"></div>
+  <button hidden id="morePosts">Tampilkan komentar lainnya</button>
+</section>
 <section class="card steps" id="explanation" aria-label="Interpretasi bukti"><h3>Baca hasilnya</h3><ol id="steps"></ol><p class="takeaway" id="takeaway"></p></section><details id="pt-guide" class="card guide"><summary>Panduan Cisco Packet Tracer</summary><p>Kerjakan hanya di Cisco Packet Tracer. Untuk instalasi, gunakan <a href="https://www.netacad.com/resources/lab-downloads" target="_blank" rel="noopener noreferrer"> unduhan Cisco Networking Academy</a>. Buka salinan berkas melalui File → Open, lalu gunakan File → Save As untuk menyimpan versi latihan.</p><div id="pt-body"></div></details></main>
-<footer>Angka dan konfigurasi merupakan data latihan sintetis. Simulator tidak mengirim lalu lintas ke jaringan nyata. Diagram dibuat untuk SFT 201.</footer>
+<footer>Angka dan konfigurasi merupakan data latihan sintetis. Simulasi tidak menguji jaringan nyata. Komentar bersama memerlukan internet. Diagram dibuat untuk SFT 201.</footer>
 <noscript>Aktifkan JavaScript untuk menggunakan simulasi interaktif.</noscript>
 <script>
 globalThis.SFTModules=[];
@@ -349,7 +406,7 @@ function compare(d){
   }));
 }
 el('pin').onclick=()=>{session().base={...current};el('pininfo').textContent='Acuan disimpan untuk pertemuan ini. Ubah satu pilihan.';compare(active.run(current))};
-el('note').oninput=()=>session().note=el('note').value;
+
 el('download').onclick=()=>{
   const lines=['SFT 201 · P'+String(active.id).padStart(2,'0')+' · '+active.title,'Catatan uji simulasi dengan data sintetis'];
   for(const [name,s] of [['ACUAN',session().base],['SEKARANG',current]]){
@@ -376,6 +433,7 @@ function show(){
  el('note').value=session().note;
  el('pininfo').textContent='Acuan berlaku untuk pertemuan ini.';
  mode(false);
+ showForum();
  if(typeof showGuide==='function' && globalThis.SFTGuides && document.getElementById('pt-body'))showGuide(m);
 }
 function render(){
@@ -413,7 +471,7 @@ function extras(d){
 }
 function mode(test){
  stop();
- for(const name of ['lab','comparison','explanation','pt-guide','pt-shortcut'])el(name).hidden=test;
+ for(const name of ['lab','comparison','explanation','pt-guide','pt-shortcut','forum','forumLink'])el(name).hidden=test;
  el('case').hidden=!test;
  el('challenge').setAttribute('aria-pressed',String(test));
  el('explore').setAttribute('aria-pressed',String(!test));
@@ -453,6 +511,187 @@ el('explore').onclick=()=>mode(false);
 el('challenge').onclick=()=>mode(true);
 el('nextcase').onclick=()=>{session().caseNo=(session().caseNo+1)%casesByLesson[active.id].length;mode(true)};
 window.addEventListener('hashchange',show);
+
+// The textarea is private. Only display plain text, including for public posts.
+const questions={
+  9:'Apa yang lebih dulu membatasi kapasitas ruang, jumlah port atau alamat IP?',
+  10:'Bagaimana Anda membedakan klien yang belum mendapat alamat dari klien yang mengalami gangguan DNS?',
+  11:'Bukti apa yang membedakan gangguan jalur, pembatasan akses, dan pemeliharaan aplikasi?',
+  12:'Di mana frame berhenti ketika VLAN tidak diizinkan pada trunk?',
+  13:'Bagaimana Anda membuktikan permintaan sudah tiba meskipun balasan gagal?',
+  14:'Pemeriksaan mana yang paling membantu Anda menemukan penyebab gangguan?',
+  15:'Kapan penolakan akses justru menunjukkan bahwa kebijakan bekerja dengan benar?'
+};
+const lessonCode=id=>'P'+String(id).padStart(2,'0');
+const noteInput=el('note');
+function previewPost(){
+  const f=session().forum;
+  const useNote=!!session().note.trim()&&!f.separate&&session().note.trim()!==f.shared;
+  const text=(useNote?session().note:f.draft).trim();
+  el('review').hidden=useNote;
+  if(el('review').value!==f.draft)el('review').value=f.draft;
+  el('writeLabel').hidden=useNote;
+  el('switchDraft').hidden=!session().note.trim()||session().note.trim()===f.shared||!!f.reply;
+  el('switchDraft').textContent=useNote?'Tulis ulasan lain':'Gunakan kesimpulan saya';
+  el('draftText').textContent=text;
+  el('draftName').textContent=f.name.trim()||'Anonim';
+  el('draftCard').querySelector('.initial').textContent=Array.from(el('draftName').textContent)[0].toUpperCase();
+  el('draftCard').hidden=!useNote;
+  el('replyBox').hidden=!f.reply;
+  el('replyTarget').textContent=f.reply?'Membalas '+f.reply.name+' · '+f.reply.body.slice(0,90):'';
+  el('charCount').textContent=text.length+' / 800'+(text.length>800?' · Persingkat sebelum mengirim.':'');
+  el('sendPost').textContent=f.sending?'Mengirim…':f.reply?'Kirim balasan':useNote?'Kirim kesimpulan sebagai komentar':'Kirim komentar';
+  el('sendPost').disabled=!!(f.sending||f.loading||!text||text.length>800||!f.challenge||!el('sumInput').value.trim());
+  el('review').disabled=el('nickname').disabled=el('switchDraft').disabled=el('cancelReply').disabled=f.sending;
+  el('sumInput').disabled=f.sending||!f.challenge;
+  el('refreshPosts').disabled=el('morePosts').disabled=!!(f.loading||f.sending);
+  el('sendStatus').textContent=f.status;
+  el('sendStatus').dataset.error=String(!!f.error);
+  return {text,useNote};
+}
+noteInput.oninput=()=>{const f=session().forum;session().note=noteInput.value;f.status='';if(!f.draft&&!f.reply)f.separate=false;previewPost()};
+el('review').oninput=()=>{const f=session().forum;f.draft=el('review').value;f.status='';previewPost()};
+el('nickname').oninput=()=>{session().forum.name=el('nickname').value;previewPost()};
+el('sumInput').oninput=()=>previewPost();
+el('switchDraft').onclick=()=>{const f=session().forum;f.separate=!f.separate;f.status='';previewPost();if(f.separate)el('review').focus()};
+el('cancelReply').onclick=()=>{const f=session().forum;f.reply=null;f.status='';previewPost()};
+el('forumLink').onclick=e=>{
+  e.preventDefault();
+  el('forumTitle').focus({preventScroll:true});
+  el('forum').scrollIntoView({block:'start'});
+  loadForum();
+};
+function forumStatus(text,state=''){
+  el('postStatus').textContent=text;
+  el('postStatus').dataset.state=state;
+}
+function makePost(author,body,date){
+  const article=make('article'),head=make('div'),initial=make('span',Array.from(author)[0].toUpperCase());
+  article.className='post';initial.className='initial';initial.setAttribute('aria-hidden','true');
+  const stamp=new Date(date);
+  head.append(make('strong',author));
+  if(Number.isFinite(+stamp)){
+    const when=make('small',stamp.toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}));
+    head.append(when);
+  }
+  const message=make('p',body);
+  message.dir='auto';head.append(message);
+  article.append(initial,head);return article;
+}
+let observer;
+function showForum(){
+  const id=active.id;
+  el('forumLesson').textContent=lessonCode(id)+' · '+shortNames[id-9];
+  el('promptPost').textContent=questions[id];
+  el('totalPosts').textContent='Diskusi peserta';
+  el('posts').replaceChildren();el('morePosts').hidden=true;
+  el('refreshPosts').disabled=false;
+  forumStatus('');
+  prepareRoom(id);
+  previewPost();
+  observer?.disconnect();
+  if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(items=>{
+      if(items.some(i=>i.isIntersecting)&&id===active.id){
+        observer.disconnect();loadForum();
+      }
+    },{rootMargin:'160px'});
+    observer.observe(el('forum'));
+  }else if(typeof fetch==='function')loadForum();
+}
+el('refreshPosts').onclick=()=>loadForum(true);
+
+const commentsEndpoint='https://script.google.com/macros/s/AKfycby31KnadX_UzmJT46y1SARwfEZnBnQMocWurpzn4Ti2hAu12NojXkuxD_v84kyhK95x1w/exec';
+function prepareRoom(id){
+  const f=session().forum??={items:[],total:0,more:false,draft:'',name:'',shared:'',status:'',sending:false,separate:false};
+  el('nickname').value=f.name;
+  setChallenge(f.challenge);
+  if(f.loaded||f.items.length)renderPosts(f);
+}
+function setChallenge(ch){
+  el('sumLabel').textContent=ch?'Verifikasi · '+ch.a+' + '+ch.b+' = ?':'Verifikasi';
+  el('sumInput').value='';
+}
+function renderPosts(f){
+  el('totalPosts').textContent=f.total+' komentar';
+  el('morePosts').hidden=!f.more;
+  el('posts').replaceChildren(...f.items.map(p=>{
+    const article=makePost(p.name,p.body,p.time), content=article.lastChild;
+    if(p.reply){
+      const ref=f.items.find(x=>x.id===p.reply);
+      const context=make('div',ref?'Membalas '+ref.name+' · '+ref.body.slice(0,95)+(ref.body.length>95?'…':''):'Balasan untuk komentar sebelumnya');
+      context.className='replyRef';content.querySelector('p').before(context);
+    }
+    const reply=make('button','Balas');
+    reply.className='replyButton';reply.setAttribute('aria-label','Balas komentar '+p.name);
+    reply.onclick=()=>{
+      if(f.sending)return;
+      f.reply=p;f.separate=true;f.status='';previewPost();el('review').focus();
+      el('replyBox').scrollIntoView({block:'center'});
+    };
+    content.append(reply);return article;
+  }));
+  if(!f.total)forumStatus('Belum ada komentar. Jadilah yang pertama berbagi di '+lessonCode(active.id)+'.','empty');
+  else forumStatus('');
+}
+async function requestForum(suffix,options={}){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
+  try{
+    const result=await fetch(commentsEndpoint+suffix,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,...options});
+    if(!result.ok)throw Error('service');
+    return await result.json();
+  }finally{clearTimeout(timeout)}
+}
+async function loadForum(force=false,more=false){
+  const id=active.id,f=session().forum;
+  if(f.loading||f.sending||(!force&&Date.now()-f.loaded<60000))return;
+  f.loading=true;
+  const cursor=more?f.items.at(-1)?.time:0;
+  forumStatus('Memuat komentar…');previewPost();
+  try{
+    const data=await requestForum('?lesson='+id+(cursor?'&before='+cursor:''));
+    if(!data.ok||data.lesson!==id||!Array.isArray(data.items)||!data.key)throw Error('room');
+    f.items=cursor?[...f.items,...data.items]:data.items;
+    f.total=data.total;f.more=data.more;f.loaded=Date.now();
+    f.challenge={key:data.key,a:data.a,b:data.b};
+    if(active.id===id){setChallenge(f.challenge);renderPosts(f)}
+  }catch{
+    if(active.id===id)forumStatus('Komentar belum dapat dimuat. Periksa koneksi, lalu pilih Perbarui. Draf Anda tetap ada selama halaman terbuka.','error');
+  }finally{f.loading=false;if(active.id===id)previewPost()}
+}
+el('morePosts').onclick=()=>loadForum(true,true);
+window.addEventListener('online',()=>{if(active&&!el('forum').hidden)loadForum(true)});
+const sendErrors={
+ answer:'Verifikasi salah atau sudah kedaluwarsa. Coba hitungan baru.',
+ format:'Periksa isi komentar dan nama samaran. Batas komentar 800 karakter.',
+ personal:'Hapus tautan, nomor telepon, atau alamat surel dari komentar dan nama.',
+ duplicate:'Komentar yang sama baru saja dikirim. Periksa daftar komentar.',
+ reply:'Komentar yang hendak dibalas sudah tidak tersedia. Batalkan balasan.',
+ busy:'Terlalu banyak kiriman. Coba lagi sebentar.',
+ full:'Ruang penyimpanan penuh. Hubungi pengelola kelas.'
+};
+el('sendPost').onclick=async()=>{
+  const id=active.id,f=session().forum;
+  const {text,useNote}=previewPost();
+  if(f.sending||f.loading||el('sendPost').disabled)return;
+  const payload={lesson:id,name:f.name.trim(),body:text,reply:f.reply?.id||'',key:f.challenge.key,answer:el('sumInput').value.trim(),website:el('website').value};
+  f.sending=true;f.error=false;f.status='Menunggu konfirmasi penyimpanan…';previewPost();
+  try{
+    const data=await requestForum('',{method:'POST',body:JSON.stringify(payload)});
+    if(!data.ok||data.lesson!==id||!data.item?.id)throw Error(data.error||'save');
+    if(useNote)f.shared=text;else f.draft='';
+    f.reply=null;f.separate=true;f.status='Komentar berhasil diterbitkan di '+lessonCode(id)+'.';
+    f.items.unshift(data.item);f.total++;f.challenge=null;
+    if(active.id===id){renderPosts(f);setChallenge(null)}
+  }catch(e){
+    f.error=true;
+    f.status=sendErrors[e.message]||'Kiriman belum terkonfirmasi. Periksa daftar komentar sebelum mencoba lagi.';
+  }finally{
+    f.sending=false;f.loaded=0;
+    if(active.id===id){previewPost();await loadForum(true)}
+  }
+};
 
 globalThis.SFTGuides={
 9:{preamble:'Contoh kelas: topologi bintang di Star123-SFT201.pkt. Tangkapan layar menunjukkan rancangan yang sudah dibuat. Anda tidak perlu menyalin semua endpoint untuk uji awal.',
