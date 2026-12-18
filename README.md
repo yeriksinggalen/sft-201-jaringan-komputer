@@ -1,20 +1,30 @@
 # SFT 201 · Jaringan Komputer
 
-Simulator pendamping untuk **Pertemuan 09–15**. Pertemuan 01–08 dan UAS tidak termasuk.
+[**Buka simulasi**](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/) · 7 pertemuan reguler
+
+## Mulai dari satu percobaan
+
+1. Pilih topik pada tabel atau gunakan **Cari topik** di dalam simulasi. Baca pertanyaan fokus dan ikuti tiga konsep yang ditampilkan.
+2. Buka **Bandingkan dua percobaan**. Catat kondisi awal dan hasil A. Ubah satu pilihan di simulasi, lalu catat hasil B dengan ukuran yang sama.
+3. Jelaskan perubahan berdasarkan bukti. Unduh catatan pribadi sebelum memuat ulang atau berpindah halaman. Catatan ini tidak dikirim ke forum.
+
+Komentar dan ulasan yang sengaja dikirim dapat dibaca publik. Gunakan nama samaran dan hindari NIM, nomor kontak, serta data pribadi.
+
+## Peta belajar
+
+| Pertemuan | Alur konsep | Pertanyaan pengamatan |
+| --- | --- | --- |
+| [P09 · Kapasitas LAN](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p09) | Perangkat → Subnet → Sisa alamat | Berapa banyak perangkat tambahan yang masih dapat dilayani? |
+| [P10 · DHCP dan DNS](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p10) | Konfigurasi IP → Akses lewat IP → Resolusi nama | Jika alamat IP dapat dijangkau tetapi nama gagal, layanan apa yang perlu diperiksa? |
+| [P11 · Integrasi LAN](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p11) | Klien → Gateway → Server | Di tahap mana paket berhenti saat satu konfigurasi berubah? |
+| [P12 · VLAN dan trunk](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p12) | Port akses → Trunk → VLAN tujuan | Mengapa koneksi fisik saja belum menjamin komunikasi satu VLAN? |
+| [P13 · Routing](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p13) | Permintaan → Tujuan → Balasan | Apakah paket yang berhasil tiba di tujuan selalu mendapat balasan? |
+| [P14 · Diagnosis](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p14) | Gejala → Hasil uji → Titik gagal | Bukti mana yang paling mempersempit dugaan penyebab gangguan? |
+| [P15 · Hak akses](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p15) | Zona asal → Kebijakan → Layanan | Apakah kebijakan membatasi akses terlarang sambil menjaga layanan yang diperlukan? |
 
 ## Cara menjalankan
 
 Unduh `index.html` melalui tombol **Download raw file** di GitHub, lalu buka dengan browser. Tidak perlu server, login ke simulator, atau koneksi internet untuk menjalankan latihan. Internet diperlukan untuk membuka rujukan dan menggunakan ruang komentar.
-
-| Pertemuan | Skenario |
-| --- | --- |
-| 09 | Perencanaan kapasitas, topologi, dan alamat LAN |
-| 10 | Memisahkan perolehan konfigurasi DHCP dari resolusi DNS |
-| 11 | Integrasi dan verifikasi jalur LAN |
-| 12 | Membedakan port akses, trunk, dan keanggotaan VLAN |
-| 13 | Memeriksa rute statis pergi dan pulang |
-| 14 | Menentukan titik gagal dari gejala konektivitas |
-| 15 | Menilai segmentasi dan kebijakan hak akses minimum |
 
 ## Menggunakan simulator
 
