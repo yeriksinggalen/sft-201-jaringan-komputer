@@ -27,12 +27,46 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 #case h3{margin:15px 0}#answers{display:grid;gap:8px}#answers button{text-align:left;padding:12px 15px}#answers .wrong{color:#822641;background:#ffeff2}#answers .right{color:white;background:var(--night);opacity:1}
 @media(max-width:775px){.hero{padding:14px 18px}nav{gap:4px}nav small{display:none}nav a{font-size:.8rem;justify-content:center}.controls{margin-bottom:0}.toolbar{gap:7px}.modes button{font-size:.82rem}.row h3{font-size:1.04rem}.grid{grid-template-columns:minmax(0,1fr)}#modeinfo{font-size:.8rem}.trace{gap:7px;padding:8px}.trace button{padding:3px 9px}td,th{padding:6px;font-size:.82rem}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.controls select{font-size:16px}.hero p{font-size:.9rem}}
 @media(prefers-reduced-motion:no-preference){.travel{stroke-dasharray:6 9;animation:move 1.15s linear infinite}@keyframes move{to{stroke-dashoffset:-45}}}
+
+#forum {scroll-margin:16px}
+#forum h3{font-size:1.3rem;margin:.2em 0 0}
+#forum p{margin:.6em 0;overflow-wrap:anywhere}
+#forum #promptPost {color:var(--muted);margin:.6em 0 1em}
+#forum .post{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#forum .post p{white-space:pre-wrap;line-height:1.55;max-height:24em;overflow:auto;margin:.35em 0}
+#forum .post small{margin-left:.3em}
+#forum .initial{background:#e9eef7;color:#2f4163;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:750}
+#forum #draftCard{border:1px solid #f2d2bd;background:#fff7ef;padding:14px;border-radius:12px;margin:12px 0}
+#draftCard .initial{background:#f9d8bd;color:#803516}
+#forum #postHelp,#forum #postStatus,#forum a{font-size:.9rem}
+#forum #postHelp{color:var(--muted);margin:12px 0 20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+#postActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#postActions .primary{background:var(--orange)}
+#forum #postStatus{color:var(--muted)}
+#forum #postStatus:empty{display:none}
+#forum #postStatus[data-state="empty"]{background:#f5f6fa;border-radius:10px;padding:12px 15px}
+#forum .post a{font-weight:650}
+#forum button:disabled{opacity:.7}
+@media(max-width:530px){#forum .initial{width:30px;height:30px}#forum .post small{display:block;margin:0}#forum .post{gap:8px}#forum h3{font-size:1.12rem}}
+
+
+#authorFields{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr);gap:12px;margin:14px 0}
+#forum label{font-weight:650;font-size:.9rem}
+#forum input:not([hidden]){width:100%;font:400 16px system-ui;min-height:42px;padding:8px 11px;border-radius:8px;border:1px solid #aab2bc;display:block;margin-top:5px}
+#forum textarea{font-size:16px;margin-top:6px}
+#forum #switchDraft, #forum .replyButton,#cancelReply{color:var(--orange);border:0;padding:0 .25em;background:transparent;min-height:34px}
+#replyBox,.replyRef{background:#f4f5f8;border-left:3px solid #94a1b1;padding:6px 12px;border-radius:5px;font-size:.87rem;color:#455367;margin:6px 0;overflow-wrap:anywhere}
+#sendStatus:not(:empty){padding:9px 12px;border-radius:8px;background:#edf1fa;margin-top:12px}
+#sendStatus[data-error=true],#postStatus[data-state=error]{color:#902739;background:#fff2ef}
+#forum #draftCard{margin:8px 0}
+#forum #draftText{max-height:none}
+@media(max-width:490px){#authorFields{grid-template-columns:1fr}}
 </style></head><body>
 <header><strong>SFT 201 <span aria-hidden="true">/</span> Jaringan Komputer</strong><span>Laboratorium pembelajaran</span></header>
 <main><section class="hero"><div><h1>Lab Jaringan</h1><p>Ubah satu pengaturan, telusuri dampaknya, lalu bandingkan hasil uji.</p></div>
 <svg viewBox="0 0 236 90" aria-hidden="true"><g stroke="#ffbc88" stroke-width="2" fill="none"><path d="M15 20h39l27 25h78l24-25h38M15 70h39l27-25m78 0 24 25h38"/><g fill="#20263a"><circle cx="15" cy="20" r="8"/><circle cx="15" cy="70" r="8"/><circle cx="221" cy="20" r="8"/><circle cx="221" cy="70" r="8"/></g><rect x="98" y="25" width="43" height="40" rx="10" fill="#ffbc88"/><path stroke="#20263a" d="M106 39h25l-6-6m8 17h-25l6 6"/></g></svg></section>
 <nav id="modules" aria-label="Pilih pertemuan"></nav>
-<section class="overview" aria-labelledby="lesson"><div class="eyebrow" id="edition"></div><h2 id="lesson">Memuat modul…</h2><p id="intro"></p><a id="source" target="_blank" rel="noopener noreferrer"></a> <a class="pt-shortcut" id="pt-shortcut" href="#pt-guide">↓ Buka panduan Cisco Packet Tracer</a></section>
+<section class="overview" aria-labelledby="lesson"><div class="eyebrow" id="edition"></div><h2 id="lesson">Memuat modul…</h2><p id="intro"></p><a id="source" target="_blank" rel="noopener noreferrer"></a> <a class="pt-shortcut" id="pt-shortcut" href="#pt-guide">↓ Buka panduan Cisco Packet Tracer</a> <a href="#forum" class="pt-shortcut" id="forumLink">↓ Komentar dan ulasan</a></section>
 <div class="toolbar"><div class="modes" role="group" aria-label="Mode simulasi">
 <button id="explore" aria-pressed="true">Eksplorasi</button><button id="challenge" aria-pressed="false">Latihan diagnosis</button></div>
 <span id="modeinfo"></span></div>
@@ -52,9 +86,32 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 <dl class="stats" id="metrics" aria-live="polite"></dl><div class="bars" id="bars"></div><div id="extra"></div></section></div>
 <section class="card steps" id="comparison"><div class="row"><h3>Bandingkan hasil</h3><button id="download">↓ Unduh catatan uji</button></div>
 <p id="changes"></p><table><thead><tr><th>Indikator</th><th>Acuan</th><th>Sekarang</th></tr></thead><tbody id="diff"></tbody></table>
-<label for="note">Kesimpulan saya</label><textarea id="note" rows="2" placeholder="Pengaturan apa yang berubah? Apa buktinya?"></textarea><small>Unduh catatan sebelum menutup halaman. Catatan hanya tersimpan selama sesi ini.</small></section>
+<label for="note">Kesimpulan saya</label><textarea id="note" rows="2" placeholder="Pengaturan apa yang berubah? Apa buktinya?"></textarea><small>Tulisan Anda muncul sebagai pratinjau pribadi di bawah. Unduh catatan sebelum menutup halaman.</small></section>
+<section class="card steps" id="forum" aria-labelledby="forumTitle">
+  <div class="row"><div><div class="eyebrow" id="forumLesson"></div><h3 id="forumTitle" tabindex="-1">Komentar dan ulasan</h3></div><button id="refreshPosts">↻ Perbarui</button></div>
+  <p id="promptPost"></p>
+  <div id="replyBox" hidden><span id="replyTarget"></span> <button id="cancelReply">Batal membalas</button></div>
+  <div class="row"><label for="review" id="writeLabel">Ulasan Anda</label><button id="switchDraft">Tulis ulasan lain</button></div>
+  <textarea id="review" rows="3" maxlength="800" placeholder="Bagikan pengalaman atau pertanyaan Anda tentang simulasi ini."></textarea>
+  <article id="draftCard" class="post" hidden>
+    <span class="initial" aria-hidden="true">S</span>
+    <div><strong id="draftName">Saya</strong> <small>Pratinjau pribadi · Belum dikirim</small><p id="draftText"></p></div>
+  </article>
+  <div class="row" id="authorFields">
+    <label>Nama samaran (opsional)<input id="nickname" type="text" autocomplete="off" maxlength="30" placeholder="Anonim"></label>
+    <label><span id="sumLabel">Verifikasi</span><input id="sumInput" autocomplete="off" inputmode="numeric" maxlength="2" placeholder="Hasil"></label>
+    <input hidden tabindex="-1" id="website" autocomplete="off" aria-hidden="true">
+  </div>
+  <div id="postActions"><button class="primary" id="sendPost">Kirim komentar</button><small id="charCount"></small></div>
+  <div id="sendStatus" role="status"></div>
+  <p id="postHelp">Komentar yang dikirim dapat dibaca siapa saja. Gunakan nama samaran atau biarkan kosong. Hindari NIM, nomor telepon, alamat surel, dan tautan.</p>
+  <div class="row"><strong id="totalPosts"></strong><small>Terbaru dahulu</small></div>
+  <p id="postStatus" role="status"></p>
+  <div id="posts"></div>
+  <button hidden id="morePosts">Tampilkan komentar lainnya</button>
+</section>
 <section class="card steps" id="explanation" aria-label="Interpretasi bukti"><h3>Baca hasilnya</h3><ol id="steps"></ol><p class="takeaway" id="takeaway"></p></section><details id="pt-guide" class="card guide"><summary>Panduan Cisco Packet Tracer</summary><p>Kerjakan hanya di Cisco Packet Tracer. Untuk instalasi, gunakan <a href="https://www.netacad.com/resources/lab-downloads" target="_blank" rel="noopener noreferrer"> unduhan Cisco Networking Academy</a>. Buka salinan berkas melalui File → Open, lalu gunakan File → Save As untuk menyimpan versi latihan.</p><div id="pt-body"></div></details></main>
-<footer>Angka dan konfigurasi merupakan data latihan sintetis. Simulator tidak mengirim lalu lintas ke jaringan nyata. Diagram dibuat untuk SFT 201.</footer>
+<footer>Angka dan konfigurasi merupakan data latihan sintetis. Simulasi tidak menguji jaringan nyata. Komentar bersama memerlukan internet. Diagram dibuat untuk SFT 201.</footer>
 <noscript>Aktifkan JavaScript untuk menggunakan simulasi interaktif.</noscript>
 <!-- APP_SCRIPTS -->
 </body></html>
