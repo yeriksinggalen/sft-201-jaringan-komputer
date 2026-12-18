@@ -215,7 +215,7 @@ el('download').onclick=()=>{
     for(const [k,label,options] of active.controls)lines.push(label+' — '+options.find(([v])=>v===s[k])[1]);
     for(const [label,value] of active.run(s).metrics)lines.push(label+' — '+value);
   }
-  lines.push('','PERUBAHAN',el('changes').textContent,'','KESIMPULAN',el('note').value,'',active.source.join(' '));
+  lines.push('','PERUBAHAN',el('changes').textContent,'',active.source.join(' '));
   const link=make('a');link.download='SFT201-P'+String(active.id).padStart(2,'0')+'-catatan.txt';
   link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
@@ -225,13 +225,12 @@ function show(){
  const m=M.find(m=>Number(location.hash.slice(2))===m.id)||M[0];
  if(!m){el('lesson').textContent='Modul belum tersedia';return}
  if(active===m)return;stop();active=m;
- sessions[m.id]??={base:initial(m),state:initial(m),note:'',caseNo:0};
+ sessions[m.id]??={base:initial(m),state:initial(m),caseNo:0};
  for(const n of nav.children){if(n.firstChild.textContent==='P'+String(m.id).padStart(2,'0')) n.setAttribute('aria-current','true');else n.removeAttribute('aria-current')}
  el('edition').textContent='Pertemuan '+String(m.id).padStart(2,'0');el('lesson').textContent=m.title;el('intro').textContent=m.intro;
  el('source').textContent='Rujukan resmi: '+m.source[0];el('source').href=m.source[1];
  el('controls').replaceChildren();
  for(const [key,label,opts] of m.controls){const l=make('label',label),sel=make('select');l.htmlFor=sel.id='c-'+key;sel.name=key;for(const [v,d] of opts){const o=make('option',d);o.value=v;sel.append(o)}sel.value=session().state[key];sel.onchange=render;el('controls').append(l,sel)}
- el('note').value=session().note;
  el('pininfo').textContent='Acuan berlaku untuk pertemuan ini.';
  mode(false);
  showForum();
@@ -324,37 +323,25 @@ const questions={
   15:'Kapan penolakan akses justru menunjukkan bahwa kebijakan bekerja dengan benar?'
 };
 const lessonCode=id=>'P'+String(id).padStart(2,'0');
-const noteInput=el('note');
 function previewPost(){
   const f=session().forum;
-  const useNote=!!session().note.trim()&&!f.separate&&session().note.trim()!==f.shared;
-  const text=(useNote?session().note:f.draft).trim();
-  el('review').hidden=useNote;
+  const text=f.draft.trim();
   if(el('review').value!==f.draft)el('review').value=f.draft;
-  el('writeLabel').hidden=useNote;
-  el('switchDraft').hidden=!session().note.trim()||session().note.trim()===f.shared||!!f.reply;
-  el('switchDraft').textContent=useNote?'Tulis ulasan lain':'Gunakan kesimpulan saya';
-  el('draftText').textContent=text;
-  el('draftName').textContent=f.name.trim()||'Anonim';
-  el('draftCard').querySelector('.initial').textContent=Array.from(el('draftName').textContent)[0].toUpperCase();
-  el('draftCard').hidden=!useNote;
   el('replyBox').hidden=!f.reply;
   el('replyTarget').textContent=f.reply?'Membalas '+f.reply.name+' · '+f.reply.body.slice(0,90):'';
   el('charCount').textContent=text.length+' / 800'+(text.length>800?' · Persingkat sebelum mengirim.':'');
-  el('sendPost').textContent=f.sending?'Mengirim…':f.reply?'Kirim balasan':useNote?'Kirim kesimpulan sebagai komentar':'Kirim komentar';
+  el('sendPost').textContent=f.sending?'Mengirim…':f.reply?'Kirim balasan':'Kirim komentar';
   el('sendPost').disabled=!!(f.sending||f.loading||!text||text.length>800||!f.challenge||!el('sumInput').value.trim());
-  el('review').disabled=el('nickname').disabled=el('switchDraft').disabled=el('cancelReply').disabled=f.sending;
+  el('review').disabled=el('nickname').disabled=el('cancelReply').disabled=f.sending;
   el('sumInput').disabled=f.sending||!f.challenge;
   el('refreshPosts').disabled=el('morePosts').disabled=!!(f.loading||f.sending);
   el('sendStatus').textContent=f.status;
   el('sendStatus').dataset.error=String(!!f.error);
-  return {text,useNote};
+  return text;
 }
-noteInput.oninput=()=>{const f=session().forum;session().note=noteInput.value;f.status='';if(!f.draft&&!f.reply)f.separate=false;previewPost()};
 el('review').oninput=()=>{const f=session().forum;f.draft=el('review').value;f.status='';previewPost()};
 el('nickname').oninput=()=>{session().forum.name=el('nickname').value;previewPost()};
 el('sumInput').oninput=()=>previewPost();
-el('switchDraft').onclick=()=>{const f=session().forum;f.separate=!f.separate;f.status='';previewPost();if(f.separate)el('review').focus()};
 el('cancelReply').onclick=()=>{const f=session().forum;f.reply=null;f.status='';previewPost()};
 el('forumLink').onclick=e=>{
   e.preventDefault();
@@ -405,7 +392,7 @@ el('refreshPosts').onclick=()=>loadForum(true);
 const course='SFT201';
 const commentsEndpoint='https://script.google.com/macros/s/AKfycby31KnadX_UzmJT46y1SARwfEZnBnQMocWurpzn4Ti2hAu12NojXkuxD_v84kyhK95x1w/exec';
 function prepareRoom(id){
-  const f=session().forum??={items:[],total:0,more:false,draft:'',name:'',shared:'',status:'',sending:false,separate:false};
+  const f=session().forum??={items:[],total:0,more:false,draft:'',name:'',status:'',sending:false};
   el('nickname').value=f.name;
   setChallenge(f.challenge);
   if(f.loaded||f.items.length)renderPosts(f);
@@ -419,7 +406,7 @@ function renderPosts(f){
   el('morePosts').hidden=!f.more;
   el('posts').replaceChildren(...f.items.map(p=>{
     const article=makePost(p.name,p.body,p.time), content=article.lastChild;
-    const badge=make('small',p.reply?'Balasan':p.kind==='kesimpulan'?'Kesimpulan belajar':'Ulasan');
+    const badge=make('small',p.reply?'Balasan':'Ulasan');
     badge.style.cssText='display:inline-block;margin:0 8px 0 0;border-radius:6px;background:#fff0e2;color:#89330d;padding:2px 7px;font-weight:650';
     content.prepend(badge);
     if(p.reply){
@@ -431,7 +418,7 @@ function renderPosts(f){
     reply.className='replyButton';reply.setAttribute('aria-label','Balas komentar '+p.name);
     reply.onclick=()=>{
       if(f.sending)return;
-      f.reply=p;f.separate=true;f.status='';previewPost();el('review').focus();
+      f.reply=p;f.status='';previewPost();el('review').focus();
       el('replyBox').scrollIntoView({block:'center'});
     };
     content.append(reply);return article;
@@ -478,15 +465,15 @@ const sendErrors={
 };
 el('sendPost').onclick=async()=>{
   const id=active.id,f=session().forum;
-  const {text,useNote}=previewPost();
+  const text=previewPost();
   if(f.sending||f.loading||el('sendPost').disabled)return;
-  const payload={course,kind:useNote?'kesimpulan':'ulasan',lesson:id,name:f.name.trim(),body:text,reply:f.reply?.id||'',key:f.challenge.key,answer:el('sumInput').value.trim(),website:el('website').value};
+  const payload={course,kind:'ulasan',lesson:id,name:f.name.trim(),body:text,reply:f.reply?.id||'',key:f.challenge.key,answer:el('sumInput').value.trim(),website:el('website').value};
   f.sending=true;f.error=false;f.status='Menunggu konfirmasi penyimpanan…';previewPost();
   try{
     const data=await requestForum('',{method:'POST',body:JSON.stringify(payload)});
     if(!data.ok||data.lesson!==id||!data.item?.id)throw Error(data.error||'save');
-    if(useNote)f.shared=text;else f.draft='';
-    f.reply=null;f.separate=true;f.status='Komentar berhasil diterbitkan di '+lessonCode(id)+'.';
+    f.draft='';
+    f.reply=null;f.status='Komentar berhasil diterbitkan di '+lessonCode(id)+'.';
     f.items.unshift(data.item);f.total++;f.challenge=null;
     if(active.id===id){renderPosts(f);setChallenge(null)}
   }catch(e){

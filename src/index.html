@@ -36,8 +36,6 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 #forum .post p{white-space:pre-wrap;line-height:1.55;max-height:24em;overflow:auto;margin:.35em 0}
 #forum .post small{margin-left:.3em}
 #forum .initial{background:#e9eef7;color:#2f4163;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:750}
-#forum #draftCard{border:1px solid #f2d2bd;background:#fff7ef;padding:14px;border-radius:12px;margin:12px 0}
-#draftCard .initial{background:#f9d8bd;color:#803516}
 #forum #postHelp,#forum #postStatus,#forum a{font-size:.9rem}
 #forum #postHelp{color:var(--muted);margin:12px 0 20px;border-bottom:1px solid var(--line);padding-bottom:16px}
 #postActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -54,12 +52,10 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 #forum label{font-weight:650;font-size:.9rem}
 #forum input:not([hidden]){width:100%;font:400 16px system-ui;min-height:42px;padding:8px 11px;border-radius:8px;border:1px solid #aab2bc;display:block;margin-top:5px}
 #forum textarea{font-size:16px;margin-top:6px}
-#forum #switchDraft, #forum .replyButton,#cancelReply{color:var(--orange);border:0;padding:0 .25em;background:transparent;min-height:34px}
+#forum .replyButton,#cancelReply{color:var(--orange);border:0;padding:0 .25em;background:transparent;min-height:34px}
 #replyBox,.replyRef{background:#f4f5f8;border-left:3px solid #94a1b1;padding:6px 12px;border-radius:5px;font-size:.87rem;color:#455367;margin:6px 0;overflow-wrap:anywhere}
 #sendStatus:not(:empty){padding:9px 12px;border-radius:8px;background:#edf1fa;margin-top:12px}
 #sendStatus[data-error=true],#postStatus[data-state=error]{color:#902739;background:#fff2ef}
-#forum #draftCard{margin:8px 0}
-#forum #draftText{max-height:none}
 @media(max-width:490px){#authorFields{grid-template-columns:1fr}}
 </style></head><body>
 <header><strong>SFT 201 <span aria-hidden="true">/</span> Jaringan Komputer</strong><span>Laboratorium pembelajaran</span></header>
@@ -86,17 +82,13 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 <dl class="stats" id="metrics" aria-live="polite"></dl><div class="bars" id="bars"></div><div id="extra"></div></section></div>
 <section class="card steps" id="comparison"><div class="row"><h3>Bandingkan hasil</h3><button id="download">↓ Unduh catatan uji</button></div>
 <p id="changes"></p><table><thead><tr><th>Indikator</th><th>Acuan</th><th>Sekarang</th></tr></thead><tbody id="diff"></tbody></table>
-<label for="note">Kesimpulan saya</label><textarea id="note" rows="2" placeholder="Pengaturan apa yang berubah? Apa buktinya?"></textarea><small>Tulisan Anda muncul sebagai pratinjau pribadi di bawah. Unduh catatan sebelum menutup halaman.</small></section>
+</section>
 <section class="card steps" id="forum" aria-labelledby="forumTitle">
   <div class="row"><div><div class="eyebrow" id="forumLesson"></div><h3 id="forumTitle" tabindex="-1">Komentar dan ulasan</h3></div><button id="refreshPosts">↻ Perbarui</button></div>
   <p id="promptPost"></p>
   <div id="replyBox" hidden><span id="replyTarget"></span> <button id="cancelReply">Batal membalas</button></div>
-  <div class="row"><label for="review" id="writeLabel">Ulasan Anda</label><button id="switchDraft">Tulis ulasan lain</button></div>
+  <div class="row"><label for="review" id="writeLabel">Ulasan Anda</label></div>
   <textarea id="review" rows="3" maxlength="800" placeholder="Bagikan pengalaman atau pertanyaan Anda tentang simulasi ini."></textarea>
-  <article id="draftCard" class="post" hidden>
-    <span class="initial" aria-hidden="true">S</span>
-    <div><strong id="draftName">Saya</strong> <small>Pratinjau pribadi · Belum dikirim</small><p id="draftText"></p></div>
-  </article>
   <div class="row" id="authorFields">
     <label>Nama samaran (opsional)<input id="nickname" type="text" autocomplete="off" maxlength="30" placeholder="Anonim"></label>
     <label><span id="sumLabel">Verifikasi</span><input id="sumInput" autocomplete="off" inputmode="numeric" maxlength="2" placeholder="Hasil"></label>
@@ -225,7 +217,6 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
     .hint{margin:6px 0 12px;color:#415b6b}
     .notes{display:grid;gap:10px;grid-template-columns:1fr 1fr}
     label{display:block;font-weight:630}
-    label:last-child{grid-column:1/-1}
     input,textarea{display:block;margin-top:5px;resize:vertical;font:400 16px/1.5 system-ui;color:#142f46;background:#fff;padding:9px 11px;border-radius:8px;border:1px solid #9eafbe;width:100%;min-width:0}
     .end{margin:10px 0 4px}.end span{flex:1 1 200px;font-size:13px;color:#4a606c}
     .save{background:#173747;color:white;padding:9px 14px}.save:disabled{opacity:.5;cursor:default}
@@ -530,7 +521,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
     cancelPlay();
     active=id;
     const [key,title,one,two,three,question]=byID.get(id);
-    const values=notes.get(id)||['','',''];
+    const values=notes.get(id)||['',''];
     const url=moodle?'<a target="_blank" rel="noopener" href="https://elearning.atmajaya.ac.id/lms/course/section.php?id='+moodle[rows.findIndex(r=>r[0]===id)]+'">Moodle ↗</a>':'';
     view.innerHTML=`<style>${style}</style>
       <section class="panel" aria-label="Panduan belajar">
@@ -541,8 +532,8 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
           <p class="q">${question}</p>
           ${casePanel(id,[one,two,three])}
           <details><summary>Bandingkan dua percobaan</summary>
-            <p class="hint">Catat kondisi awal dan hasilnya. Ubah satu pilihan di simulasi, lalu jelaskan perbedaan yang terlihat.</p>
-            <div class="notes">${['A · Kondisi awal dan hasil','B · Perubahan dan hasil','Kesimpulan berdasarkan bukti'].map((text,i)=>'<label>'+text+'<textarea autocomplete="off" rows="2" maxlength="3000" placeholder="'+['Apa yang Anda amati?','Apa yang berubah?','Bukti mana yang mendukung jawaban Anda?'][i]+'"></textarea></label>').join('')}</div>
+            <p class="hint">Catat kondisi awal dan hasilnya. Ubah satu pilihan di simulasi, lalu catat hasil kedua dengan ukuran yang sama.</p>
+            <div class="notes">${['A · Kondisi awal dan hasil','B · Perubahan dan hasil'].map((text,i)=>'<label>'+text+'<textarea autocomplete="off" rows="2" maxlength="3000" placeholder="'+['Apa yang Anda amati?','Apa yang berubah?'][i]+'"></textarea></label>').join('')}</div>
             <div class="end"><span>Catatan pribadi hanya ada di halaman ini. Unduh sebelum memuat ulang atau berpindah halaman.</span><button type="button" class="save">Unduh catatan .txt</button></div>
           </details>
         </div>
@@ -563,7 +554,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
     update();
     save.onclick=()=>{
       const data=[code+' · P'+key+' · '+title,question,[one,two,three].join(' → '),
-        'A · Kondisi awal dan hasil',values[0],'B · Perubahan dan hasil',values[1],'Kesimpulan berdasarkan bukti',values[2]];
+        'A · Kondisi awal dan hasil',values[0],'B · Perubahan dan hasil',values[1]];
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([data.join('\n\n')],{type:'text/plain;charset=utf-8'}));
       link.download=code.replace(' ','')+'-P'+key+'-catatan.txt';
