@@ -103,7 +103,7 @@ function draw(s,d,focus){
   const w=compact?320:600, n=d.nodes.length;
   const h=id===10?190:compact?158:145;
   const y=id===10?77: h/2-11;
-  const left=compact?31:58;
+  const left=compact?(id===15?42:31):58;
   const points=id===10?[[left,y],[w*.32,y],[w*.6,35],[w*.6,124],[w-left,124]]:
     d.nodes.map((_,i)=>[left+(w-2*left)*i/(n-1),y]);
   const [types,labels]=layouts[id].map((s,i)=>s.split(i?'|':' '));
