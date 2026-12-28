@@ -21,5 +21,11 @@ function show(){
  el('standard').replaceChildren(mk('span','Sumber teknis: '));let a=mk('a',active.source[0]);a.href=active.source[1];a.target='_blank';a.rel='noopener noreferrer';el('standard').append(a);
  el('cases').replaceChildren(...cases.filter(x=>x.meeting===active.id).map(x=>{const box=mk('article');box.className='card case';let left=mk('div'),tag=mk('div','Kasus nyata '+String(x.case).padStart(2,'0'));tag.className='tag';let h=mk('h3',x.title),p=mk('p',x.summary),link=mk('a','Sumber asli ↗');link.href=x.source_url;link.target='_blank';link.rel='noopener noreferrer';left.append(tag,h,p,link);let qr=mk('div'),im=mk('img');im.src=x.qr;im.alt='QR sumber asli '+x.title;const qrLink=mk('a');qrLink.href=x.source_url;qrLink.target='_blank';qrLink.rel='noopener noreferrer';qrLink.append(im);qr.append(qrLink,mk('small','Pindai sumber'));box.append(left,qr);return box}));update();
 }
-M.forEach(m=>{const a=mk('a','P'+String(m.id).padStart(2,'0'));a.dataset.id=m.id;a.href='#p'+String(m.id).padStart(2,'0');a.title=m.title;el('nav').append(a)});
+// Complete course navigation, original seven foundation simulations unchanged.
+const late=[{id:9,title:'Kapasitas LAN'},{id:10,title:'DHCP dan DNS'},{id:11,title:'Integrasi LAN'},{id:12,title:'VLAN dan trunk'},{id:13,title:'Routing'},{id:14,title:'Diagnosis'},{id:15,title:'Hak akses'}];
+const shortCourse={"01":"OSI/TCP-IP","02":"Topologi","03":"Ethernet","04":"Protokol","05":"LAN dasar","06":"IPv4/CIDR","07":"Subnetting","09":"Kapasitas","10":"DHCP/DNS","11":"Integrasi LAN","12":"VLAN","13":"Routing","14":"Diagnosis","15":"Hak akses"};
+[...M,...late].forEach(m=>{
+ if(m.id===9){const exam=mk('span');exam.className='exam';exam.setAttribute('aria-label','Pertemuan 08: UTS, tidak ada simulasi reguler');exam.append(mk('b','P08'),mk('small','UTS'));el('nav').append(exam)}
+ const n=String(m.id).padStart(2,'0'),a=mk('a');a.dataset.id=m.id;a.href=(m.id<8?'':'./index.html')+'#p'+n;a.title=m.title;a.setAttribute('aria-label','Pertemuan '+n+': '+m.title);a.append(mk('b','P'+n),mk('small',shortCourse[n]));el('nav').append(a)
+});
 el('baseline').onclick=()=>{base=active.run(parameter());update()};el('reset').onclick=()=>{delete state[active.id];show()};window.addEventListener('hashchange',show);show();
