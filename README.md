@@ -4,7 +4,7 @@
 
 ## Mulai dari satu percobaan
 
-1. Buka daftar pertemuan lengkap pada halaman mana pun: P01–P07 dan P09–P15. P08 ditandai UTS, bukan simulasi. Pada P09–P15, gunakan juga pilihan pertemuan atau **Cari topik** untuk menjangkau seluruh modul.
+1. Buka daftar pertemuan lengkap pada halaman mana pun: P01–P07 dan P09–P15. Pada P09–P15, gunakan juga pilihan pertemuan atau **Cari topik** untuk menjangkau seluruh modul.
 2. Buka **Bandingkan dua percobaan**. Catat kondisi awal dan hasil A. Ubah satu pilihan di simulasi, lalu catat hasil B dengan ukuran yang sama.
 3. Jelaskan perubahan berdasarkan bukti. Unduh catatan pribadi sebelum memuat ulang atau berpindah halaman. Catatan ini tidak dikirim ke forum.
 
@@ -21,7 +21,6 @@ Komentar dan ulasan yang sengaja dikirim dapat dibaca publik. Gunakan nama samar
 | [P05 · Jaringan LAN Dasar](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p05) | Host → Switch → Gateway | Kapan gateway dibutuhkan? |
 | [P06 · IPv4 dan CIDR](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p06) | Prefix → Network → Host | Berapa alamat host yang tersedia? |
 | [P07 · Subnetting dan IPv6](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p07) | Kebutuhan → Blok → Sisa | Bagaimana kebutuhan menentukan ukuran subnet? |
-| P08 · UTS | Evaluasi tengah semester | Tidak ada simulasi reguler. |
 | [P09 · Kapasitas LAN](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p09) | Perangkat → Subnet → Sisa alamat | Berapa banyak perangkat tambahan yang masih dapat dilayani? |
 | [P10 · DHCP dan DNS](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p10) | Konfigurasi IP → Akses lewat IP → Resolusi nama | Jika alamat IP dapat dijangkau tetapi nama gagal, layanan apa yang perlu diperiksa? |
 | [P11 · Integrasi LAN](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p11) | Klien → Gateway → Server | Di tahap mana paket berhenti saat satu konfigurasi berubah? |

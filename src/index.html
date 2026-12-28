@@ -185,7 +185,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
   ]
 };
 
-   // Full course index; P08 is only an UTS marker. Original module logic uses rows unchanged.
+   // Full course index with regular meetings only. Original module logic uses rows unchanged.
    const foundationRows=[
  ["01","Komunikasi Data, OSI dan TCP/IP","Aplikasi","Transport","Ethernet","Enkapsulasi"],
  ["02","Topologi, Media dan Perangkat Jaringan","Topologi","Media","Perangkat","Konektivitas"],
@@ -201,10 +201,9 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
      if(code!=="SFT 201")return "";
      let tiles="";
      for(const [n,t] of courseRows){
-       if(n==="09")tiles+='<span class="exam" aria-label="Pertemuan 08: UTS, tidak ada simulasi reguler"><b>P08</b><small>UTS</small></span>';
        tiles+='<a href="'+href(n)+'" title="'+t+'" aria-label="Pertemuan '+n+': '+t+'" '+(n===id?'aria-current="page"':'')+'><b>P'+n+'</b><small>'+shortCourse[n]+'</small></a>';
      }
-     return '<p class="course-caption">Daftar pertemuan · P01–P07 fondasi · P08 UTS · P09–P15 penerapan</p><div class="meeting-grid" aria-label="Seluruh pertemuan SFT 201">'+tiles+'</div>';
+     return '<p class="course-caption">Daftar 14 pertemuan reguler · P01–P07 fondasi · P09–P15 penerapan</p><div class="meeting-grid" aria-label="Seluruh pertemuan SFT 201">'+tiles+'</div>';
    }
    const notes = new Map();
   const byID = new Map(rows.map(row => [row[0],row]));
@@ -272,15 +271,14 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
       :is(button,a,select):hover{border-color:#9a411f;background:#fbe6d6;color:#7a3013}
       
 .course-caption{margin:13px 0 6px;color:#59636a;font-size:12px;font-weight:700}
-.meeting-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:0 0 12px}
-.meeting-grid a,.meeting-grid .exam{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;width:auto;padding:4px 2px;border:1px solid #d8cdbc;border-radius:9px;text-align:center;line-height:1.15;background:#fffefa;color:#293e51;font-size:14px;text-decoration:none}
+.meeting-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 12px}
+.meeting-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;width:auto;padding:4px 2px;border:1px solid #d8cdbc;border-radius:9px;text-align:center;line-height:1.15;background:#fffefa;color:#293e51;font-size:14px;text-decoration:none}
 .meeting-grid small{color:inherit;font-size:10px;letter-spacing:0;text-transform:none;font-weight:600;overflow-wrap:anywhere;margin-top:3px}
 .meeting-grid a[aria-current]{background:#9a411f;border-color:#9a411f;color:#fff}
-.meeting-grid .exam{opacity:1;color:#606972;background:#eee9e1;border-style:dashed;cursor:default}
 .meeting-grid a:hover{border-color:#9a411f;background:#fbe6d6;color:#7a3013}
 .meeting-grid a[aria-current]:hover{background:#9a411f;color:white}
 @media(max-width:900px){.meeting-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:420px){.meeting-grid a,.meeting-grid .exam{min-height:48px;font-size:12px}.meeting-grid small{font-size:9px}}
+@media(max-width:420px){.meeting-grid a{min-height:48px;font-size:12px}.meeting-grid small{font-size:9px}}
 :focus-visible{outline:3px solid #b14f24;outline-offset:2px}
       @media(max-width:900px){select{flex:1;min-width:0;width:0}.actions{width:100%}.actions button{flex:1}}
       @media(max-width:600px){:host{padding:12px 0 16px}.hero{gap:8px}small{font-size:10px}img{width:75px;grid-row:1}h1{font-size:24px}p{grid-column:1/-1;font-size:14px}nav{margin-top:10px;padding-top:10px}nav,.actions{gap:5px}button,select{padding:5px 7px}button{font-size:13px}.actions button:first-child{flex:1.5}}

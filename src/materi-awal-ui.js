@@ -16,7 +16,7 @@ function show(){
  const id=Number(location.hash.replace(/^#p/,''));
  active=M.find(x=>x.id===id)||M[0];base=null;
  [...el('nav').children].forEach(a=>{if(a.dataset.id==active.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- el('code').textContent='Pertemuan '+String(active.id).padStart(2,'0');el('title').textContent=active.title;el('desc').textContent=active.desc;
+ el('code').textContent='Pertemuan '+String(active.id).padStart(2,'0');el('learning-code').textContent='Tujuan belajar · P'+String(active.id).padStart(2,'0');renderCourseNav();el('title').textContent=active.title;el('desc').textContent=active.desc;
  el('inputs').replaceChildren();for(const [key,c] of Object.entries(active.controls)){let lab=mk('label',c.label),select=mk('select');select.id='control-'+key;lab.htmlFor=select.id;select.dataset.key=key;for(const [v,text] of c.values){const o=mk('option',text);o.value=v;select.append(o)}if(state[active.id]?.[key])select.value=state[active.id][key];select.addEventListener('change',update);el('inputs').append(lab,select)}
  el('standard').replaceChildren(mk('span','Sumber teknis: '));let a=mk('a',active.source[0]);a.href=active.source[1];a.target='_blank';a.rel='noopener noreferrer';el('standard').append(a);
  el('cases').replaceChildren(...cases.filter(x=>x.meeting===active.id).map(x=>{const box=mk('article');box.className='card case';let left=mk('div'),tag=mk('div','Kasus nyata '+String(x.case).padStart(2,'0'));tag.className='tag';let h=mk('h3',x.title),p=mk('p',x.summary),link=mk('a','Sumber asli ↗');link.href=x.source_url;link.target='_blank';link.rel='noopener noreferrer';left.append(tag,h,p,link);let qr=mk('div'),im=mk('img');im.src=x.qr;im.alt='QR sumber asli '+x.title;const qrLink=mk('a');qrLink.href=x.source_url;qrLink.target='_blank';qrLink.rel='noopener noreferrer';qrLink.append(im);qr.append(qrLink,mk('small','Pindai sumber'));box.append(left,qr);return box}));update();
@@ -25,7 +25,28 @@ function show(){
 const late=[{id:9,title:'Kapasitas LAN'},{id:10,title:'DHCP dan DNS'},{id:11,title:'Integrasi LAN'},{id:12,title:'VLAN dan trunk'},{id:13,title:'Routing'},{id:14,title:'Diagnosis'},{id:15,title:'Hak akses'}];
 const shortCourse={"01":"OSI/TCP-IP","02":"Topologi","03":"Ethernet","04":"Protokol","05":"LAN dasar","06":"IPv4/CIDR","07":"Subnetting","09":"Kapasitas","10":"DHCP/DNS","11":"Integrasi LAN","12":"VLAN","13":"Routing","14":"Diagnosis","15":"Hak akses"};
 [...M,...late].forEach(m=>{
- if(m.id===9){const exam=mk('span');exam.className='exam';exam.setAttribute('aria-label','Pertemuan 08: UTS, tidak ada simulasi reguler');exam.append(mk('b','P08'),mk('small','UTS'));el('nav').append(exam)}
  const n=String(m.id).padStart(2,'0'),a=mk('a');a.dataset.id=m.id;a.href=(m.id<8?'':'./index.html')+'#p'+n;a.title=m.title;a.setAttribute('aria-label','Pertemuan '+n+': '+m.title);a.append(mk('b','P'+n),mk('small',shortCourse[n]));el('nav').append(a)
 });
+const courses=[...M,...late];
+const courseHref=id=>(id<8?'':'./index.html')+'#p'+String(id).padStart(2,'0');
+function renderCourseNav(){
+ const i=courses.findIndex(m=>m.id===active.id);
+ const sel=el('lesson-select');sel.replaceChildren(...courses.map(m=>{const op=mk('option','P'+String(m.id).padStart(2,'0')+' · '+m.title);op.value=m.id;return op}));sel.value=String(active.id);
+ for(const [key,offset,label] of [['previous-module',-1,'Sebelumnya'],['next-module',1,'Berikutnya']]){
+  const a=el(key),m=courses[i+offset];if(m){a.removeAttribute('aria-disabled');a.href=courseHref(m.id);a.setAttribute('aria-label',label+' · P'+String(m.id).padStart(2,'0'));a.title=m.title}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title=label}
+ }
+}
+el('lesson-select').onchange=e=>{location.href=courseHref(Number(e.target.value))};
+const dlg=el('course-search'),query=el('course-query'),menu=el('course-menu');
+function filterCourse(){
+ let term=query.value.trim().toLowerCase();menu.replaceChildren();
+ for(const m of courses){
+  const n='P'+String(m.id).padStart(2,'0');
+  if(!(n+' '+m.title+' '+shortCourse[n.slice(1)]).toLowerCase().includes(term))continue;
+  const a=mk('a',n+' · '+m.title);a.href=courseHref(m.id);if(m.id===active.id)a.setAttribute('aria-current','page');a.onclick=()=>dlg.close();menu.append(a);
+ }
+ if(!menu.childElementCount)menu.textContent='Topik belum ditemukan. Coba nomor pertemuan.';
+}
+el('search-module').onclick=()=>{query.value='';filterCourse();dlg.showModal();query.focus()};
+el('close-search').onclick=()=>dlg.close();query.oninput=filterCourse;
 el('baseline').onclick=()=>{base=active.run(parameter());update()};el('reset').onclick=()=>{delete state[active.id];show()};window.addEventListener('hashchange',show);show();
