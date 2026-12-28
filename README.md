@@ -1,6 +1,6 @@
 # SFT 201 · Jaringan Komputer
 
-[**Buka simulasi**](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/) · 7 pertemuan reguler
+[**Buka simulasi**](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/) · 14 pertemuan reguler
 
 ## Mulai dari satu percobaan
 
@@ -14,6 +14,13 @@ Komentar dan ulasan yang sengaja dikirim dapat dibaca publik. Gunakan nama samar
 
 | Pertemuan | Alur konsep | Pertanyaan pengamatan |
 | --- | --- | --- |
+| [P01 · Komunikasi Data, OSI dan TCP/IP](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p01) | Payload → Header → Frame | Bagaimana lapisan menambah overhead? |
+| [P02 · Topologi, Media dan Perangkat](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p02) | Node → Link → Jalur | Apakah jalur lain masih tersedia setelah link terputus? |
+| [P03 · Ethernet dan Switching](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p03) | MAC sumber → Tabel → Port | Kapan switch melakukan flooding? |
+| [P04 · Protokol dan Layanan](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p04) | Protokol → Port → Layanan | Apakah akses tergantung jalur atau layanan? |
+| [P05 · Jaringan LAN Dasar](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p05) | Host → Switch → Gateway | Kapan gateway dibutuhkan? |
+| [P06 · IPv4 dan CIDR](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p06) | Prefix → Network → Host | Berapa alamat host yang tersedia? |
+| [P07 · Subnetting dan IPv6](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p07) | Kebutuhan → Blok → Sisa | Bagaimana kebutuhan menentukan ukuran subnet? |
 | [P09 · Kapasitas LAN](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p09) | Perangkat → Subnet → Sisa alamat | Berapa banyak perangkat tambahan yang masih dapat dilayani? |
 | [P10 · DHCP dan DNS](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p10) | Konfigurasi IP → Akses lewat IP → Resolusi nama | Jika alamat IP dapat dijangkau tetapi nama gagal, layanan apa yang perlu diperiksa? |
 | [P11 · Integrasi LAN](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p11) | Klien → Gateway → Server | Di tahap mana paket berhenti saat satu konfigurasi berubah? |
@@ -26,7 +33,11 @@ Komentar dan ulasan yang sengaja dikirim dapat dibaca publik. Gunakan nama samar
 
 Unduh `index.html` melalui tombol **Download raw file** di GitHub, lalu buka dengan browser. Tidak perlu server, login ke simulator, atau koneksi internet untuk menjalankan latihan. Internet diperlukan untuk membuka rujukan dan menggunakan ruang komentar.
 
-## Menggunakan simulator
+## Materi awal P01–P07
+
+Buka tautan P01–P07 untuk model konseptual mandiri, lima kasus nyata dan QR sumber setiap pertemuan. Tidak ada akun, nilai, pengiriman paket, pencatatan atau komentar pada modul awal. P09–P15 tetap menggunakan alur dan ruang komentar semula. Unduh seluruh repo untuk akses QR offline. Jalankan `python3 src/build_materi_awal.py` dan `node tests/materi-awal-model-test.cjs` untuk membangun dan menguji materi awal.
+
+## Menggunakan simulator P09–P15
 
 1. Pilih pertemuan P09–P15. Tautan seperti [P13](https://yeriksinggalen.github.io/sft-201-jaringan-komputer/#p13) membuka modul secara langsung.
 2. Dalam **Eksplorasi**, pilih **Simpan sebagai acuan** dan ubah satu pengaturan. Gunakan **Telusuri** atau tombol panah untuk melihat bukti per tahap. Di P13, jalur atas menunjukkan permintaan dan jalur bawah menunjukkan balasan.

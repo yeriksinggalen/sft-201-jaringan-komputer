@@ -1,0 +1,317 @@
+[
+  {
+    "meeting": 1,
+    "case": 1,
+    "title": "Cloudflare HTTP/3 rollout",
+    "summary": "Cloudflare mendokumentasikan implementasi HTTP/3 dan QUIC pada edge; ini memperlihatkan pemisahan fungsi aplikasi dan transport.",
+    "source_url": "https://blog.cloudflare.com/http3-the-past-present-and-future/",
+    "qr": "materi-awal-assets/qr/p01-case01.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 1,
+    "case": 2,
+    "title": "Cloudflare TLS/QUIC proxy",
+    "summary": "Cloudflare menjelaskan implementasi proxy modern yang membedakan TLS/TCP dan QUIC/UDP; bandingkan enkapsulasi tanpa menganggap lapisan identik.",
+    "source_url": "https://blog.cloudflare.com/a-primer-on-proxies/",
+    "qr": "materi-awal-assets/qr/p01-case02.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 1,
+    "case": 3,
+    "title": "Meta 4 Oktober 2021",
+    "summary": "Perubahan konfigurasi backbone menghentikan komunikasi pusat data dan memengaruhi layanan aplikasi; bedakan gejala aplikasi dari jaringan.",
+    "source_url": "https://engineering.fb.com/2021/10/04/networking-traffic/outage/",
+    "qr": "materi-awal-assets/qr/p01-case03.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 1,
+    "case": 4,
+    "title": "Internet2 Network",
+    "summary": "Jaringan riset dan edukasi menghubungkan infrastruktur fisik, optik, paket dan pertukaran global; petakan fungsi lapisan.",
+    "source_url": "https://internet2.edu/network/",
+    "qr": "materi-awal-assets/qr/p01-case04.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 1,
+    "case": 5,
+    "title": "Worldlink Nepal",
+    "summary": "Worldlink mengaktifkan IPv6 secara bertahap pada upstream, core dan DNS; ilustrasi hubungan pengalamatan dan layanan.",
+    "source_url": "https://blog.apnic.net/2020/06/11/worldlinks-trek-towards-ipv6-summit-nepal/",
+    "qr": "materi-awal-assets/qr/p01-case05.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 2,
+    "case": 1,
+    "title": "NITK Surathkal",
+    "summary": "Migrasi jaringan kampus melibatkan switch, router, server DNS, dan segmen VLAN.",
+    "source_url": "https://blog.apnic.net/2024/07/08/how-deploying-ipv6-at-nitk-led-me-to-ietf/",
+    "qr": "materi-awal-assets/qr/p02-case01.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 2,
+    "case": 2,
+    "title": "Victoria University",
+    "summary": "Implementasi access point dan jaringan nirkabel kampus mendukung kebutuhan mobilitas; bandingkan media akses dengan backbone.",
+    "source_url": "https://blogs.cisco.com/networking/cisco-and-victoria-university-create-a-strong-new-wireless-network",
+    "qr": "materi-awal-assets/qr/p02-case02.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 2,
+    "case": 3,
+    "title": "UW SysNet",
+    "summary": "Jaringan antarkampus berbasis serat optik University of Wisconsin menghubungkan kampus dan jaringan riset.",
+    "source_url": "https://internet2.edu/modernizing-inter-campus-networks/",
+    "qr": "materi-awal-assets/qr/p02-case03.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 2,
+    "case": 4,
+    "title": "National University of Singapore",
+    "summary": "NUS mendokumentasikan akses kabel dan nirkabel serta peningkatan jaringan pada edge switch.",
+    "source_url": "https://blog.apnic.net/2022/09/08/nusnets-iot-and-5g-enabling-a-borderless-university/",
+    "qr": "materi-awal-assets/qr/p02-case04.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 2,
+    "case": 5,
+    "title": "Internet2 Layer 1",
+    "summary": "Layanan jaringan riset menyediakan koneksi dedicated melalui jaringan serat dan Ethernet wave; bedakan kapasitas, link dan jalur.",
+    "source_url": "https://internet2.edu/services/layer-1/",
+    "qr": "materi-awal-assets/qr/p02-case05.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 3,
+    "case": 1,
+    "title": "NITK Surathkal",
+    "summary": "Implementasi IPv6 kampus melibatkan switch, router, dan segmentasi VLAN untuk jaringan pusat data.",
+    "source_url": "https://blog.apnic.net/2024/07/08/how-deploying-ipv6-at-nitk-led-me-to-ietf/",
+    "qr": "materi-awal-assets/qr/p03-case01.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 3,
+    "case": 2,
+    "title": "Waterford Institute of Technology",
+    "summary": "Kampus mendeskripsikan pembaruan Cisco Catalyst dan access point untuk menata operasi jaringan.",
+    "source_url": "https://blogs.cisco.com/networking/wit-fosters-startups-and-nurtures-students-with-an-open-yet-secure-network",
+    "qr": "materi-awal-assets/qr/p03-case02.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 3,
+    "case": 3,
+    "title": "NUSNET Singapore",
+    "summary": "Kajian jaringan kampus melaporkan tumpukan edge switch dan koneksi wired; pembelajaran tabel MAC tetap sintetis.",
+    "source_url": "https://blog.apnic.net/2022/09/08/nusnets-iot-and-5g-enabling-a-borderless-university/",
+    "qr": "materi-awal-assets/qr/p03-case03.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 3,
+    "case": 4,
+    "title": "Worldlink Nepal IPoE",
+    "summary": "Operator mendokumentasikan identifikasi layanan melalui informasi akses termasuk MAC; studi relevansi layer 2.",
+    "source_url": "https://blog.apnic.net/2026/10/12/seven-years-of-ipv6-in-production-lessons-from-one-million-broadband-subscribers/",
+    "qr": "materi-awal-assets/qr/p03-case04.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 3,
+    "case": 5,
+    "title": "Victoria University",
+    "summary": "Modernisasi jaringan kampus menghubungkan akses wireless dengan infrastruktur jaringan; model switching bukan konfigurasi operasional.",
+    "source_url": "https://blogs.cisco.com/networking/cisco-and-victoria-university-create-a-strong-new-wireless-network",
+    "qr": "materi-awal-assets/qr/p03-case05.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 4,
+    "case": 1,
+    "title": "Cloudflare DNS resolver 2024",
+    "summary": "Insiden resolver 1.1.1.1 menunjukkan keterjangkauan IP dan resolusi DNS dapat bergantung pada rute.",
+    "source_url": "https://blog.cloudflare.com/cloudflare-1111-incident-on-june-27-2024",
+    "qr": "materi-awal-assets/qr/p04-case01.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 4,
+    "case": 2,
+    "title": "Cloudflare DNS resolver 2025",
+    "summary": "Dokumentasi gangguan 1.1.1.1 membedakan layanan DNS langsung dan akses menggunakan DNS over HTTPS.",
+    "source_url": "https://blog.cloudflare.com/cloudflare-1-1-1-1-incident-on-july-14-2025/",
+    "qr": "materi-awal-assets/qr/p04-case02.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 4,
+    "case": 3,
+    "title": "Cloudflare HTTPS records",
+    "summary": "Penyedia menjelaskan penerapan DNS HTTPS records untuk menawarkan negosiasi HTTP/2 atau HTTP/3 kepada klien yang kompatibel.",
+    "source_url": "https://blog.cloudflare.com/speeding-up-https-and-http-3-negotiation-with-dns/",
+    "qr": "materi-awal-assets/qr/p04-case03.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 4,
+    "case": 4,
+    "title": "Meta DNS 2021",
+    "summary": "Postmortem menjelaskan dampak gangguan komunikasi jaringan terhadap DNS dan layanan.",
+    "source_url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+    "qr": "materi-awal-assets/qr/p04-case04.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 4,
+    "case": 5,
+    "title": "Cloudflare h3i",
+    "summary": "Tim protokol mengembangkan alat pengujian HTTP/3/QUIC untuk verifikasi interoperabilitas.",
+    "source_url": "https://blog.cloudflare.com/h3i/",
+    "qr": "materi-awal-assets/qr/p04-case05.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 5,
+    "case": 1,
+    "title": "University of Gloucestershire",
+    "summary": "Studi pendidikan menjelaskan penerapan Packet Tracer sebagai sarana pembelajaran jaringan komputer.",
+    "source_url": "https://eprints.glos.ac.uk/11214/",
+    "qr": "materi-awal-assets/qr/p05-case01.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 5,
+    "case": 2,
+    "title": "Eastern Cape higher education",
+    "summary": "Penelitian mengevaluasi penggunaan simulator jaringan, termasuk Packet Tracer, melalui model CIPP.",
+    "source_url": "https://www.mdpi.com/2227-7102/14/10/1099",
+    "qr": "materi-awal-assets/qr/p05-case02.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 5,
+    "case": 3,
+    "title": "Universitas Negeri Surabaya: studi rancangan LAN",
+    "summary": "Artikel penelitian mendesain serta menguji topologi star dan segmentasi LAN pada Cisco Packet Tracer; ini model studi, bukan jaringan produksi.",
+    "source_url": "https://journal.unesa.ac.id/index.php/jair/article/view/44676",
+    "qr": "materi-awal-assets/qr/p05-case03.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 5,
+    "case": 4,
+    "title": "Universitas Katolik Salta",
+    "summary": "Penelitian membandingkan penggunaan Packet Tracer dengan perangkat Cisco fisik pada pembelajaran pengalamatan IP dan routing.",
+    "source_url": "https://doi.org/10.5281/zenodo.4445201",
+    "qr": "materi-awal-assets/qr/p05-case04.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 5,
+    "case": 5,
+    "title": "Studi eksperimen kolaboratif jaringan",
+    "summary": "Peneliti menggunakan Packet Tracer untuk eksplorasi topologi dan dekomposisi subnet; kasus pembelajaran nyata, bukan data kelas SFT201.",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8960685/",
+    "qr": "materi-awal-assets/qr/p05-case05.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 6,
+    "case": 1,
+    "title": "RIPE NCC kehabisan IPv4",
+    "summary": "Pengumuman institusi 2019 mendokumentasikan alokasi terakhir /22 dan kebijakan alokasi terbatas /24.",
+    "source_url": "https://www.ripe.net/about-us/news/the-ripe-ncc-has-run-out-of-ipv4-addresses/",
+    "qr": "materi-awal-assets/qr/p06-case01.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 6,
+    "case": 2,
+    "title": "IANA recovered pool",
+    "summary": "RIPE NCC mendokumentasikan penerimaan /23 dari kumpulan ruang IPv4 yang dipulihkan; ukuran prefiks menentukan ruang alokasi.",
+    "source_url": "https://www.ripe.net/about-us/news/ripe-ncc-receives-23-from-ianas-recovered-pool/",
+    "qr": "materi-awal-assets/qr/p06-case02.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 6,
+    "case": 3,
+    "title": "Worldlink Nepal",
+    "summary": "Keterbatasan alamat IPv4 mendorong perencanaan alamat dan migrasi bertahap IPv6.",
+    "source_url": "https://blog.apnic.net/2020/06/11/worldlinks-trek-towards-ipv6-summit-nepal/",
+    "qr": "materi-awal-assets/qr/p06-case03.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 6,
+    "case": 4,
+    "title": "OTE Group Yunani",
+    "summary": "Operator menilai mekanisme berbagi alamat IPv4 saat menghadapi kelangkaan ruang publik; kasus ini memperlihatkan batas pengalamatan publik.",
+    "source_url": "https://blog.apnic.net/2018/07/04/a-large-scale-lw4o6-deployment-for-greek-broadband-users/",
+    "qr": "materi-awal-assets/qr/p06-case04.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 6,
+    "case": 5,
+    "title": "Tonga Communications Corporation",
+    "summary": "Operator menjelaskan keterbatasan resource NAT44 pada layanan mobile dan keputusan migrasi IPv6.",
+    "source_url": "https://blog.apnic.net/2024/08/29/tonga-communications-corporation-ipv6-project/",
+    "qr": "materi-awal-assets/qr/p06-case05.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 7,
+    "case": 1,
+    "title": "Telekom Malaysia",
+    "summary": "Operator mendokumentasikan perjalanan kesiapan IPv6 dan penerapan dual-stack untuk pelanggan.",
+    "source_url": "https://blog.apnic.net/2023/03/17/telekom-malaysias-ipv6-readiness-journey/",
+    "qr": "materi-awal-assets/qr/p07-case01.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 7,
+    "case": 2,
+    "title": "Vodafone Selandia Baru",
+    "summary": "Dokumentasi migrasi ISP membahas blok untuk pelanggan serta pembagian menjadi prefiks /64.",
+    "source_url": "https://blog.apnic.net/2018/06/04/advice-for-migrating-to-ipv6-in-an-isp-environment/",
+    "qr": "materi-awal-assets/qr/p07-case02.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 7,
+    "case": 3,
+    "title": "3BB Thailand",
+    "summary": "Operator menyiapkan jaringan, aplikasi dan CPE untuk IPv6; migrasi mencakup perencanaan serta pengujian.",
+    "source_url": "https://blog.apnic.net/2020/04/24/3bb-helps-grow-ipv6-capability-in-thailand/",
+    "qr": "materi-awal-assets/qr/p07-case03.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 7,
+    "case": 4,
+    "title": "Reliance Jio India",
+    "summary": "Operator mendokumentasikan persiapan IPv6 skala besar dan kompatibilitas dual-stack.",
+    "source_url": "https://blog.apnic.net/2017/02/07/reliance-jio-boosts-india-past-20-ipv6-capability/",
+    "qr": "materi-awal-assets/qr/p07-case04.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  },
+  {
+    "meeting": 7,
+    "case": 5,
+    "title": "AS141253 perencanaan IPv6",
+    "summary": "Artikel teknis operator menampilkan rancangan nyata agregasi dan pembagian prefiks /64 per VLAN; parameter simulator tetap sintetis.",
+    "source_url": "https://blog.apnic.net/2023/04/04/ipv6-architecture-and-subnetting-guide-for-network-engineers-and-operators/",
+    "qr": "materi-awal-assets/qr/p07-case05.png",
+    "type": "Documented real deployment or education study; model inputs synthetic"
+  }
+]
