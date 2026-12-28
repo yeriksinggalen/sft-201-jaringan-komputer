@@ -1,13 +1,4 @@
 from pathlib import Path
-import json, re
+# Compatibility link: native common lab renderer is built by build.py.
 here=Path(__file__).resolve().parent
-template=(here/'materi-awal-template.html').read_text()
-mature=(here/'index.html').read_text()
-hero=re.search(r'<img alt="" src="(data:image/jpeg;base64,[^"]+)"',mature)
-assert hero, 'Original SFT201 hero illustration unavailable'
-template=template.replace('__COURSE_HERO_IMAGE__',hero.group(1))
-models=(here/'materi-awal-models.js').read_text()
-cases='globalThis.SFTFirstCases='+json.dumps(json.loads((here/'materi-awal-cases.json').read_text()),ensure_ascii=False)+';'
-ui=(here/'materi-awal-ui.js').read_text()
-out=template.replace('/* MODELS HERE */',models).replace('/* CASES HERE */',cases).replace('<script src="./src/materi-awal-ui.js"></script>','<script>\n'+ui+'\n</script>')
-(here.parent/'materi-awal.html').write_text(out)
+(here.parent/'materi-awal.html').write_text('''<!doctype html><html lang="id"><meta charset="utf-8"><title>SFT 201 · Jaringan Komputer</title><script>location.replace('./index.html'+(/^#p(?:0[1-7]|09|1[0-5])$/i.test(location.hash)?location.hash.toLowerCase():'#p01'));</script><p><a href="./index.html#p01">Buka simulator SFT 201</a></p></html>''')

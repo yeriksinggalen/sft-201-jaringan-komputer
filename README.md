@@ -35,7 +35,7 @@ Buka `index.html` secara daring, atau unduh seluruh repository agar navigasi P01
 
 ## Materi awal P01–P07
 
-Buka tautan P01–P07 untuk model konseptual mandiri, lima kasus nyata dan QR sumber setiap pertemuan. Tidak ada akun, nilai, pengiriman paket, pencatatan atau komentar pada modul awal. P09–P15 tetap menggunakan alur dan ruang komentar semula. Unduh seluruh repo untuk akses QR offline. Jalankan `python3 src/build_materi_awal.py` dan `node tests/materi-awal-model-test.cjs` untuk membangun dan menguji materi awal.
+Seluruh 14 pertemuan menggunakan renderer, navigasi, alur belajar, pengaturan, perbandingan, evaluasi dan tampilan SFT 201 yang sama di index.html. P01–P07 tetap memuat lima kasus nyata dan QR sumber per pertemuan; model aslinya tidak berubah. Ulasan bersama untuk P01–P07 belum didukung layanan komentar, sehingga formulir dinonaktifkan; P09–P15 mempertahankan ruang komentar asli. Tautan materi-awal.html tetap mengalihkan ke pertemuan yang sama. Jalankan `python3 src/build.py` untuk membangun dan `node tests/materi-awal-model-test.cjs` untuk menguji model dasar.
 
 ## Menggunakan simulator P09–P15
 

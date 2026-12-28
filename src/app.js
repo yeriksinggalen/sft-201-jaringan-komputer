@@ -7,6 +7,14 @@ const nav=el('modules'), net=el('net');let active;
 'use strict';
 // Each case fixes the observed settings, the proposed change and a reason.
 const casesByLesson = {
+  1:[[{"payload": "32", "transport": "tcp", "version": "4"}, {"transport": "udp"}, "Payload 32 B memakai TCP/IPv4. Jika hanya header transport diperkecil, pilihan mana yang mengurangi overhead?", "Gunakan UDP pada model.", "Ubah ke IPv6.", "Perbesar payload.", "UDP pada model menambah 8 B, TCP menambah 20 B."]],
+  2:[[{"topology": "star", "fault": "first"}, {"topology": "mesh"}, "Sambungan pertama pada star putus. Topologi mana yang menyediakan jalur alternatif antarnode dalam model?", "Full mesh.", "Star yang sama.", "Ubah ke media 1 Gb/s saja.", "Model full mesh mempertahankan konektivitas melalui jalur lain."]],
+  3:[[{"table": "empty", "destination": "b", "port": "up"}, {"table": "learn"}, "Switch belum memiliki MAC B. Bagaimana menguji unicast yang sudah dikenal?", "Pilih tabel yang mengenal MAC B.", "Pilih broadcast.", "Putuskan port B.", "Known unicast hanya menggunakan port B yang aktif."]],
+  4:[[{"service": "https", "link": "up", "endpoint": "down"}, {"endpoint": "up"}, "Jalur IP tersedia, tetapi HTTPS tidak merespons. Perubahan mana menguji ketersediaan layanan?", "Aktifkan respons layanan tujuan.", "Putuskan jalur IP.", "Ganti ke ICMP dan anggap HTTPS berhasil.", "Tes jalur dan respons layanan harus dibedakan."]],
+  5:[[{"peer": "other", "link": "up", "gateway": "none"}, {"gateway": "route"}, "Dua host menggunakan subnet berbeda. Link aktif tetapi tidak ada rute. Apa yang dibutuhkan?", "Router dengan rute dua arah.", "Ubah link menjadi putus.", "Gunakan alamat duplikat.", "Host beda subnet memerlukan jalur pergi dan balik."]],
+  6:[[{"address": "192.0.2.65", "prefix": "28", "need": "20"}, {"prefix": "27"}, "Subnet /28 mempunyai 14 alamat host. Dibutuhkan 20 host. Pilihan mana cukup dengan perubahan minimum?", "Perluas menjadi /27.", "Persempit menjadi /29.", "Tetap /28.", "/27 menyediakan 30 alamat host tradisional."]],
+  7:[[{"plan": "60,30,12", "method": "flsm", "ipv6": "48"}, {"method": "vlsm"}, "Tiga segmen membutuhkan 60, 30, dan 12 host. Strategi mana menggunakan blok lebih kecil?", "VLSM.", "FLSM.", "Ubah prefiks IPv6 saja.", "VLSM menggunakan blok 64, 32, dan 16 alamat; FLSM menggunakan tiga blok 64."]],
+
   9:[
     [{size:'22'}, {capacity:'48'}, 'Ruang A membutuhkan 27 koneksi. Tersedia 23 port klien dan 29 alamat. Bagaimana memenuhi proyeksi tanpa mengurangi cadangan?', 'Gunakan switch 48 port.', 'Perbesar subnet ke /26.', 'Turunkan cadangan menjadi 0%.', 'Bandingkan 27 dengan setiap batas. Hanya port yang kurang, sebanyak empat.'],
     [{prefix:'28'}, {prefix:'27'}, 'Sebanyak 15 klien memerlukan koneksi. Tersedia 23 port dan 13 alamat klien. Perubahan minimum dari pilihan berikut?', 'Perluas subnet ke /27.', 'Tambah port switch.', 'Naikkan cadangan pertumbuhan.', 'Ada dua klien tanpa alamat. Subnet /27 menyediakan 29 alamat klien setelah alokasi gateway.']
@@ -56,6 +64,7 @@ const icons={
 };
 // Each row carries a title, evidence and the nodes to highlight.
 function traceFor(id,s,d){
+  if(id<8)return d.links.map(([a,b,ok],i)=>[d.nodes[a]+' → '+d.nodes[b],d.steps[i%d.steps.length]+'. '+(ok?'Jalur atau kondisi terpenuhi.':'Jalur atau kondisi tidak terpenuhi.'),[a,b]]);
   const values=d.metrics.map(pair=>pair[1]), ok=i=>d.links[i][2];
   switch(id){
     case 9:{
@@ -101,15 +110,16 @@ function traceFor(id,s,d){
 function draw(s,d,focus){
   const id=active.id, compact=net.clientWidth<465;
   const w=compact?320:600, n=d.nodes.length;
-  const h=id===10?190:compact?158:145;
+  const radial=id===2||id===3;
+  const h=radial?(compact?250:240):id===10?190:compact?158:145;
   const y=id===10?77: h/2-11;
   const left=compact?(id===15?42:31):58;
-  const points=id===10?[[left,y],[w*.32,y],[w*.6,35],[w*.6,124],[w-left,124]]:
+  const points=radial?d.nodes.map((_,i)=>i===0?[w/2,h/2-7]:[w/2+(compact?98:182)*Math.cos((i-1)*Math.PI/2),h/2-7+(compact?72:78)*Math.sin((i-1)*Math.PI/2)]):id===10?[[left,y],[w*.32,y],[w*.6,35],[w*.6,124],[w-left,124]]:
     d.nodes.map((_,i)=>[left+(w-2*left)*i/(n-1),y]);
-  const [types,labels]=layouts[id].map((s,i)=>s.split(i?'|':' '));
+  const [types,labels]=id<8?[d.nodes.map((label,i)=>/switch/i.test(label)?'switch':/router|ip |internet|mask/i.test(label)?'router':/layanan|aplikasi/i.test(label)?'server':'pc'),d.nodes]:layouts[id].map((s,i)=>s.split(i?'|':' '));
   if(id===15){labels[0]=d.nodes[0]; labels[2]=s.target==='academic'?'Administrasi':'Pustaka'}
   if(id===11) labels[4]=s.service==='guide'?'Panduan':'Arsip';
-  const small=compact&&(n>=5||id===13), r=small?19:24;
+  const small=compact&&(id<8||n>=5||id===13), r=small?17:24;
   net.replaceChildren();
   net.setAttribute('viewBox','0 0 '+w+' '+h);
   const desc=[],edges=d.links.map(x=>[...x]);
@@ -147,7 +157,7 @@ function draw(s,d,focus){
     g.append(svg('rect',{x:-r,y:-r,width:r*2,height:r*2,rx:10,fill:color,stroke:lit?'white':'#93a4bf','stroke-width':1.4}));
     g.append(svg('path',{d:icons[types[i]],fill:'none',stroke:lit?'#18233a':'#fff','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':2,transform:small?'scale(.83)':'scale(1)'}));
     const label=svg('text',{x:0,y:r+18});
-    label.textContent=labels[i];if(compact)label.style.fontSize='11px';
+    label.textContent=labels[i];if(compact)label.style.fontSize=id<8?'8px':'11px';
     g.append(label);
     if((id===12&&(i===0||i===3))||(id===11&&i===0)){
       const t=svg('text',{x:0,y:-r-11});t.textContent='VLAN '+(id===11?s.segment:i===0?'10':s.peer);t.style.fontSize='11px';g.append(t);
@@ -163,7 +173,7 @@ function draw(s,d,focus){
     13:'→ Pergi (atas)    ·    ← Balik (bawah)    ·    × Terhenti    ·    Abu-abu belum dilalui',
     14:'Jalur berdasarkan IP · Resolusi nama diuji terpisah.',
     15:'Keputusan akses · Tanda × menunjukkan akses yang ditolak.'
-  })[id];
+  })[id]||'Diagram konseptual · garis aktif dan tanda × menunjukkan kondisi yang tidak terpenuhi.';
 }
 let index=-1,timer=null,current,trace;
 const sessions={};
@@ -220,9 +230,9 @@ el('download').onclick=()=>{
   link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
 };
-for(const m of M){const a=make('a','P'+String(m.id).padStart(2,'0'));a.href='#p'+String(m.id).padStart(2,'0');a.setAttribute('aria-label','Pertemuan '+m.id+': '+m.title);a.append(make("small",shortNames[m.id-9]));nav.append(a)}
+for(const m of M){const a=make('a','P'+String(m.id).padStart(2,'0'));a.href='#p'+String(m.id).padStart(2,'0');a.setAttribute('aria-label','Pertemuan '+m.id+': '+m.title);a.append(make("small",m.id<8?['OSI/TCP-IP','Topologi','Ethernet','Protokol','LAN dasar','IPv4/CIDR','Subnetting'][m.id-1]:shortNames[m.id-9]));nav.append(a)}
 function show(){
- const m=M.find(m=>Number(location.hash.slice(2))===m.id)||M[0];
+ const m=M.find(m=>Number(location.hash.slice(2))===m.id)||M.find(m=>m.id===9)||M[0];
  if(!m){el('lesson').textContent='Modul belum tersedia';return}
  if(active===m)return;stop();active=m;
  sessions[m.id]??={base:initial(m),state:initial(m),caseNo:0};
@@ -233,7 +243,7 @@ function show(){
  for(const [key,label,opts] of m.controls){const l=make('label',label),sel=make('select');l.htmlFor=sel.id='c-'+key;sel.name=key;for(const [v,d] of opts){const o=make('option',d);o.value=v;sel.append(o)}sel.value=session().state[key];sel.onchange=render;el('controls').append(l,sel)}
  el('pininfo').textContent='Acuan berlaku untuk pertemuan ini.';
  mode(false);
- showForum();
+ if(m.id>=9)showForum();else {showFoundationForum(m);showFoundationSources(m);}
  if(typeof showGuide==='function' && globalThis.SFTGuides && document.getElementById('pt-body'))showGuide(m);
 }
 function render(){
@@ -271,7 +281,11 @@ function extras(d){
 }
 function mode(test){
  stop();
- for(const name of ['lab','comparison','explanation','pt-guide','pt-shortcut','forum','forumLink'])el(name).hidden=test;
+ for(const name of ['lab','comparison','explanation','pt-guide','pt-shortcut','forum','forumLink','foundation-sources'])el(name).hidden=test;
+ const early=active.id<8;
+ el('pt-guide').hidden=el('pt-shortcut').hidden=test||early;
+ el('forum').hidden=el('forumLink').hidden=test;
+ el('foundation-sources').hidden=test||!early;
  el('case').hidden=!test;
  el('challenge').setAttribute('aria-pressed',String(test));
  el('explore').setAttribute('aria-pressed',String(!test));
@@ -291,7 +305,7 @@ function mode(test){
        for(const choice of el('answers').children)choice.disabled=true;
        el('apply').hidden=false;el('apply').focus();
      }else{
-       btn.className='wrong';btn.disabled=true;el('feedback').textContent='Belum tepat. '+['Hitung selisih kebutuhan dan kapasitas.','Pisahkan klien yang sudah memperoleh IP dari yang belum.','Periksa jalur, kebijakan, lalu aplikasi.','Bandingkan VLAN port akses dengan daftar pada trunk.','Tentukan arah perjalanan yang terhenti.','Mulai dari pengujian pertama yang gagal.','Pertahankan hak yang dibutuhkan setiap peran.'][active.id-9];
+       btn.className='wrong';btn.disabled=true;el('feedback').textContent='Belum tepat. '+(active.id<8?'Cocokkan parameter dengan hasil model.':['Hitung selisih kebutuhan dan kapasitas.','Pisahkan klien yang sudah memperoleh IP dari yang belum.','Periksa jalur, kebijakan, lalu aplikasi.','Bandingkan VLAN port akses dengan daftar pada trunk.','Tentukan arah perjalanan yang terhenti.','Mulai dari pengujian pertama yang gagal.','Pertahankan hak yang dibutuhkan setiap peran.'][active.id-9]);
      }
    };return btn;
  }));
@@ -347,7 +361,7 @@ el('forumLink').onclick=e=>{
   e.preventDefault();
   el('forumTitle').focus({preventScroll:true});
   el('forum').scrollIntoView({block:'start'});
-  loadForum();
+  if(active.id>=9)loadForum();
 };
 function forumStatus(text,state=''){
   el('postStatus').textContent=text;
@@ -387,7 +401,7 @@ function showForum(){
     observer.observe(el('forum'));
   }else if(typeof fetch==='function')loadForum();
 }
-el('refreshPosts').onclick=()=>loadForum(true);
+el('refreshPosts').onclick=()=>{if(active.id>=9)loadForum(true)};
 
 const course='SFT201';
 const commentsEndpoint='https://script.google.com/macros/s/AKfycby31KnadX_UzmJT46y1SARwfEZnBnQMocWurpzn4Ti2hAu12NojXkuxD_v84kyhK95x1w/exec';
@@ -453,7 +467,7 @@ async function loadForum(force=false,more=false){
   }finally{f.loading=false;if(active.id===id)previewPost()}
 }
 el('morePosts').onclick=()=>loadForum(true,true);
-window.addEventListener('online',()=>{if(active&&!el('forum').hidden)loadForum(true)});
+window.addEventListener('online',()=>{if(active?.id>=9&&!el('forum').hidden)loadForum(true)});
 const sendErrors={
  answer:'Verifikasi salah atau sudah kedaluwarsa. Coba hitungan baru.',
  format:'Periksa isi komentar dan nama samaran. Batas komentar 800 karakter.',
@@ -484,3 +498,26 @@ el('sendPost').onclick=async()=>{
     if(active.id===id){previewPost();await loadForum(true)}
   }
 };
+
+function showFoundationForum(m){
+ observer?.disconnect();session().forum??={items:[],total:0,more:false,draft:'',name:'',status:'',sending:false};
+ el('forumLesson').textContent=lessonCode(m.id)+' · '+m.title;
+ el('promptPost').textContent='Bagaimana perubahan salah satu parameter memengaruhi hasil simulasi?';
+ el('totalPosts').textContent='Ruang diskusi';
+ el('posts').replaceChildren();el('morePosts').hidden=true;
+ el('replyBox').hidden=true;el('review').value='';el('nickname').value='';el('sumInput').value='';
+ el('charCount').textContent='';el('sendStatus').textContent='';
+ el('sumLabel').textContent='Verifikasi';
+ for(const id of ['review','nickname','sumInput','sendPost','refreshPosts','cancelReply'])el(id).disabled=true;
+ forumStatus('Ulasan bersama belum tersedia untuk pertemuan ini. Gunakan catatan uji pribadi pada simulasi.','empty');
+}
+function showFoundationSources(m){
+ const box=el('foundation-case-list');box.replaceChildren();
+ for(const c of globalThis.SFTFoundationCases.filter(x=>x.meeting===m.id)){
+   const article=make('article');article.className='card foundation-case';
+   const left=make('div');left.append(make('h3',c.title),make('p',c.summary));
+   const a=make('a','Sumber asli ↗');a.href=c.source_url;a.target='_blank';a.rel='noopener noreferrer';left.append(a);
+   const link=make('a');link.href=c.source_url;link.target='_blank';link.rel='noopener noreferrer';
+   const im=make('img');im.src=c.qr;im.alt='QR sumber asli '+c.title;im.width=96;im.height=96;link.append(im);article.append(left,link);box.append(article);
+ }
+}

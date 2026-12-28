@@ -57,7 +57,9 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 #sendStatus:not(:empty){padding:9px 12px;border-radius:8px;background:#edf1fa;margin-top:12px}
 #sendStatus[data-error=true],#postStatus[data-state=error]{color:#902739;background:#fff2ef}
 @media(max-width:490px){#authorFields{grid-template-columns:1fr}}
-</style><script id="sft-foundation-route">(()=>{const route=()=>{if(/^#p0[1-7]$/i.test(location.hash))location.replace("./materi-awal.html"+location.hash.toLowerCase());};route();window.addEventListener("hashchange",route);})();</script></head><body>
+
+.foundation-case{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:10px 0;align-items:start}.foundation-case img{display:block;max-width:96px;height:auto}.foundation-case h3{font-size:1rem}.foundation-case p{margin:5px 0}.foundation-case a{overflow-wrap:anywhere}
+</style></head><body>
 <header><strong>SFT 201 <span aria-hidden="true">/</span> Jaringan Komputer</strong><span>Laboratorium pembelajaran</span></header>
 <main><section class="hero"><div><h1>Lab Jaringan</h1><p>Ubah satu pengaturan, telusuri dampaknya, lalu bandingkan hasil uji.</p></div>
 <svg viewBox="0 0 236 90" aria-hidden="true"><g stroke="#ffbc88" stroke-width="2" fill="none"><path d="M15 20h39l27 25h78l24-25h38M15 70h39l27-25m78 0 24 25h38"/><g fill="#20263a"><circle cx="15" cy="20" r="8"/><circle cx="15" cy="70" r="8"/><circle cx="221" cy="20" r="8"/><circle cx="221" cy="70" r="8"/></g><rect x="98" y="25" width="43" height="40" rx="10" fill="#ffbc88"/><path stroke="#20263a" d="M106 39h25l-6-6m8 17h-25l6 6"/></g></svg></section>
@@ -103,7 +105,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
   <div id="posts"></div>
   <button hidden id="morePosts">Tampilkan komentar lainnya</button>
 </section>
-<section class="card steps" id="explanation" aria-label="Interpretasi bukti"><h3>Baca hasilnya</h3><ol id="steps"></ol><p class="takeaway" id="takeaway"></p></section><details id="pt-guide" class="card guide"><summary>Panduan Cisco Packet Tracer</summary><p>Kerjakan hanya di Cisco Packet Tracer. Untuk instalasi, gunakan <a href="https://www.netacad.com/resources/lab-downloads" target="_blank" rel="noopener noreferrer"> unduhan Cisco Networking Academy</a>. Buka salinan berkas melalui File → Open, lalu gunakan File → Save As untuk menyimpan versi latihan.</p><div id="pt-body"></div></details></main>
+<section class="card steps" id="explanation" aria-label="Interpretasi bukti"><h3>Baca hasilnya</h3><ol id="steps"></ol><p class="takeaway" id="takeaway"></p></section><details class="card guide" id="foundation-sources" hidden><summary>Studi kasus nyata · 5 sumber dan QR</summary><p>Contoh publik dengan sumber asli dan QR. Parameter model bersifat ilustratif, bukan pengukuran organisasi.</p><div id="foundation-case-list"></div></details><details id="pt-guide" class="card guide"><summary>Panduan Cisco Packet Tracer</summary><p>Kerjakan hanya di Cisco Packet Tracer. Untuk instalasi, gunakan <a href="https://www.netacad.com/resources/lab-downloads" target="_blank" rel="noopener noreferrer"> unduhan Cisco Networking Academy</a>. Buka salinan berkas melalui File → Open, lalu gunakan File → Save As untuk menyimpan versi latihan.</p><div id="pt-body"></div></details></main>
 <footer>Angka dan konfigurasi merupakan data latihan sintetis. Simulasi tidak menguji jaringan nyata. Komentar bersama memerlukan internet. Diagram dibuat untuk SFT 201.</footer>
 <noscript>Aktifkan JavaScript untuk menggunakan simulasi interaktif.</noscript>
 <!-- APP_SCRIPTS -->
@@ -186,15 +188,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
 };
 
    // Full course index with regular meetings only. Original module logic uses rows unchanged.
-   const foundationRows=[
- ["01","Komunikasi Data, OSI dan TCP/IP","Aplikasi","Transport","Ethernet","Enkapsulasi"],
- ["02","Topologi, Media dan Perangkat Jaringan","Topologi","Media","Perangkat","Konektivitas"],
- ["03","Ethernet, MAC Address dan Switching LAN","Frame","MAC","Switching","Forwarding"],
- ["04","Protokol, Port dan Komunikasi End-to-End","TCP/UDP","Port","Layanan","Respons"],
- ["05","Demonstrasi LAN Dasar dan Verifikasi Konektivitas","Host","Subnet","Gateway","Ping"],
- ["06","Pengalamatan IPv4, Subnet Mask dan CIDR","IPv4","Mask","CIDR","Kapasitas"],
- ["07","Subnetting FLSM/VLSM dan Dasar IPv6","FLSM","VLSM","IPv6","Alokasi"]
-];
+   const foundationRows=[["01", "Komunikasi Data, OSI dan TCP/IP", "Payload", "Header transport", "Frame Ethernet", "Bagaimana perubahan header memengaruhi ukuran frame?"], ["02", "Topologi, Media dan Perangkat Jaringan", "Topologi", "Sambungan", "Node terjangkau", "Mengapa topologi menentukan jalur alternatif?"], ["03", "Ethernet, MAC Address dan Switching LAN", "Frame masuk", "Tabel MAC", "Port tujuan", "Bagaimana switch memilih port penerusan?"], ["04", "Protokol, Port dan Komunikasi End-to-End", "Host", "Jalur IP", "Layanan tujuan", "Apakah jalur IP aktif menjamin layanan tersedia?"], ["05", "Demonstrasi LAN Dasar dan Verifikasi Konektivitas", "Host A", "Gateway", "Host B", "Kapan dua host memerlukan router?"], ["06", "Pengalamatan IPv4, Subnet Mask dan CIDR", "Alamat", "Prefix", "Kapasitas host", "Bagaimana prefix memengaruhi kapasitas?"], ["07", "Subnetting FLSM/VLSM dan Dasar IPv6", "Kebutuhan", "Strategi subnet", "Alokasi", "Strategi mana menggunakan blok alamat sesuai kebutuhan?"]];
    const courseRows=code==="SFT 201"?[...foundationRows,...rows]:rows;
    const shortCourse={"01":"OSI/TCP-IP","02":"Topologi","03":"Ethernet","04":"Protokol","05":"LAN dasar","06":"IPv4/CIDR","07":"Subnetting","09":"Kapasitas","10":"DHCP/DNS","11":"Integrasi LAN","12":"VLAN","13":"Routing","14":"Diagnosis","15":"Hak akses"};
    function meetingGrid(id){
@@ -206,7 +200,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
      return '<p class="course-caption">Daftar 14 pertemuan reguler · P01–P07 fondasi · P09–P15 penerapan</p><div class="meeting-grid" aria-label="Seluruh pertemuan SFT 201">'+tiles+'</div>';
    }
    const notes = new Map();
-  const byID = new Map(rows.map(row => [row[0],row]));
+  const byID = new Map(courseRows.map(row => [row[0],row]));
   const app = document.createElement('div');
   app.setAttribute('data-panduan-belajar',code);
   app.style.cssText = 'display:block;grid-column:1/-1;min-width:0;width:100%;margin:14px 0 20px';
@@ -269,7 +263,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
       .more{font-size:13px;text-decoration:underline;background:none;border:none;padding:0 0 0 8px;min-height:26px;color:#8e3e1d}
       .primary{background:#9a411f;color:white;border-color:#9a411f}
       :is(button,a,select):hover{border-color:#9a411f;background:#fbe6d6;color:#7a3013}
-      
+
 .course-caption{margin:13px 0 6px;color:#59636a;font-size:12px;font-weight:700}
 .meeting-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:0 0 12px}
 .meeting-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;width:auto;padding:4px 2px;border:1px solid #d8cdbc;border-radius:9px;text-align:center;line-height:1.15;background:#fffefa;color:#293e51;font-size:14px;text-decoration:none}
@@ -430,7 +424,16 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
     @media print{.bar{color:#172f47}.tools,dialog,.save{display:none}}
   `;
   // Skema proses. Tiap simpul berpasangan dengan satu bukti pada kasus.
+  const foundationGoals=["Hitung overhead komunikasi data pada lapisan model.", "Bandingkan redundansi topologi dan konektivitas.", "Amati pemilihan port penerusan Ethernet.", "Bedakan ketersediaan jalur dan respons layanan.", "Identifikasi kebutuhan rute antar subnet.", "Hitung kapasitas alamat host sesuai prefix.", "Bandingkan strategi alokasi blok IPv4 dan prefiks IPv6."];
   const cases = {
+"01":["Komunikasi Data, OSI dan TCP/IP", "network route chart", "Payload 32 B dipilih.", "TCP memakai header 20 B pada model.", "UDP memakai header 8 B.", "Manakah yang mengurangi header transport?", ["UDP", "IPv6", "Payload lebih besar", "TCP"], 0, "Header UDP 8 B dan TCP 20 B pada skenario ini."],
+"02":["Topologi, Media dan Perangkat Jaringan", "network route chart", "Lima node membentuk star.", "Satu sambungan pertama putus.", "Full mesh memiliki jalur alternatif.", "Topologi mana menjaga semua node terjangkau pada model?", ["Star yang sama", "Full mesh", "Media lebih cepat", "Link putus"], 1, "Full mesh menyediakan jalur alternatif."],
+"03":["Ethernet, MAC Address dan Switching LAN", "network route chart", "Frame A menuju B.", "Switch sudah mengenal MAC B di port 2.", "Port B aktif.", "Frame known unicast diteruskan ke mana?", ["Semua port", "Port ingress", "Port 2", "Tidak ada port"], 2, "Known unicast memakai port tujuan yang dikenali dan aktif."],
+"04":["Protokol, Port dan Komunikasi End-to-End", "network route chart", "Host menggunakan HTTPS.", "Jalur IP tersedia.", "Layanan tujuan tidak merespons.", "Apa yang diuji selanjutnya?", ["Kecepatan layar", "Respons layanan", "Nama host saja", "Putuskan kabel"], 1, "Jalur aktif belum membuktikan ketersediaan layanan."],
+"05":["Demonstrasi LAN Dasar dan Verifikasi Konektivitas", "network route chart", "Host A di 192.0.2.0/24.", "Host B berada pada subnet lain.", "Belum ada router.", "Apa yang diperlukan?", ["Alamat duplikat", "Link putus", "Rute dua arah", "Nama host sama"], 2, "Komunikasi antar subnet memerlukan rute pergi dan balik."],
+"06":["Pengalamatan IPv4, Subnet Mask dan CIDR", "network route chart", "Prefix /28 mempunyai 16 alamat.", "Dua alamat tradisional digunakan sebagai network dan broadcast.", "Kebutuhan 20 host.", "Prefix minimum yang cukup dari pilihan berikut?", ["/29", "/30", "/28", "/27"], 3, "/27 menyediakan 30 alamat host tradisional."],
+"07":["Subnetting FLSM/VLSM dan Dasar IPv6", "network route chart", "Kebutuhan 60, 30, 12 host.", "VLSM memakai blok 64, 32, 16.", "FLSM memakai tiga blok 64.", "Mana yang memakai lebih sedikit alamat?", ["VLSM", "FLSM", "Keduanya sama", "IPv6 saja"], 0, "Total VLSM 112 alamat; FLSM 192."],
+
   "09": [
     "Kapasitas segmen LAN",
     "people network chart",
@@ -657,7 +660,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
   }
   function href(id){
     if(code==='SFT 401')return id==='09'?'p09.html#p09':'module.html?p='+id;
-    if(code==='SFT 201'&&Number(id)<8)return './materi-awal.html#p'+id;
+
      return '#p'+id;
   }
   let active;
@@ -666,14 +669,14 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
     active=id;
     const [key,title,one,two,three,question]=byID.get(id);
     const values=notes.get(id)||['',''];
-    const url=moodle?'<a target="_blank" rel="noopener" href="https://elearning.atmajaya.ac.id/lms/course/section.php?id='+moodle[rows.findIndex(r=>r[0]===id)]+'">Moodle ↗</a>':'';
+    const url=moodle&&Number(id)>=9?'<a target="_blank" rel="noopener" href="https://elearning.atmajaya.ac.id/lms/course/section.php?id='+moodle[rows.findIndex(r=>r[0]===id)]+'">Moodle ↗</a>':'';
     view.innerHTML=`<style>${style}</style>
       <section class="panel" aria-label="Panduan belajar">
         <div class="bar"><b>Tujuan belajar · P${key}</b>
           <div class="tools">${url}<button class="open" hidden type="button" aria-haspopup="dialog">Cari topik</button></div>
         </div>
         <div class="body">
-          <p style="margin:0 0 8px;color:#495969">${goals[rows.findIndex(r=>r[0]===id)]}</p><p class="q">${question}</p>
+          <p style="margin:0 0 8px;color:#495969">${(Number(id)<8?foundationGoals[Number(id)-1]:goals[rows.findIndex(r=>r[0]===id)])}</p><p class="q">${question}</p>
           ${casePanel(id,[one,two,three])}
           <div class="end"><button class="start" style="background:#99401e;color:white;padding:10px 16px" type="button">Mulai simulasi ↓</button></div>
           <details><summary>Bandingkan dua percobaan</summary>
@@ -728,7 +731,7 @@ textarea{resize:vertical;border:1px solid #aab2bc;width:100%;font:inherit;paddin
           if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
           dialog.close();
           if(n===key){event.preventDefault();return}
-          
+
         };
         menu.append(a);
       }

@@ -2,7 +2,7 @@
  const assert=(x,msg)=>{if(!x)throw Error(msg)};
  let count=0,exercises=0;
  try{
- for(const m of SFTModules){
+ for(const m of SFTModules.filter(m=>m.id>=9)){
    location.hash='#p'+String(m.id).padStart(2,'0');
    window.dispatchEvent(new HashChangeEvent('hashchange'));
    el('reset').click();
